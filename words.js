@@ -1,0 +1,433 @@
+// OCR's defined vocabulary for J292/01, version 1.5 (exams up to summer 2027), with meanings in our own words.
+// One word a line: Greek with its forms | meaning | kind (n noun, v verb, a adjective, p pronoun, r preposition, o other)
+const WORDS=`
+ἀγαθός, ἀγαθή, ἀγαθόν|good|a
+ἀγγέλλω, ἀγγελῶ, ἤγγειλα, ἠγγέλθην|I announce, report|v
+ἄγγελος, ἀγγέλου, ὁ|messenger|n
+ἀγορά, ἀγορᾶς, ἡ|market-place|n
+ἀγρός, ἀγροῦ, ὁ|field, countryside|n
+ἄγω, ἄξω, ἤγαγον, ἤχθην|I lead, bring|v
+ἀγών, ἀγῶνος, ὁ|contest, trial|n
+ἀδικέω|I do wrong, injure|v
+ἄδικος, ἄδικον|unjust, wrong|a
+ἀεί|always|o
+Ἀθῆναι, Ἀθηνῶν, αἱ|Athens|n
+Ἀθηναῖοι, Ἀθηναίων, οἱ|the Athenians|n
+Ἀθηναῖος, Ἀθηναία, Ἀθηναῖον|Athenian|a
+ἆθλον, ἄθλου, τό|prize, reward|n
+αἱρέω, αἱρήσω, εἷλον, ᾑρέθην|I take, capture|v
+αἰσθάνομαι, αἰσθήσομαι, ᾐσθόμην|I notice, perceive|v
+αἰσχρός, αἰσχρά, αἰσχρόν|shameful, disgraceful, ugly|a
+αἰτέω|I ask for, beg|v
+αἴτιος, αἰτία, αἴτιον + gen|responsible for, guilty of|a
+αἰχμάλωτος, αἰχμαλώτου, ὁ|prisoner of war|n
+ἀκούω, ἀκούσομαι, ἤκουσα, ἠκούσθην|I hear, listen to|v
+ἀληθής, ἀληθές|true|a
+ἀλλά|but|o
+ἄλλος, ἄλλη, ἄλλο|other, another|a
+ἄν|would, could (used in “if” sentences)|o
+ἀνά + acc|up|r
+ἀναγκάζω, ἀναγκάσω, ἠνάγκασα, ἠναγκάσθην|I force, compel|v
+ἀναχωρέω|I retreat, withdraw|v
+ἀνδρεῖος, ἀνδρεία, ἀνδρεῖον|brave, manly|a
+ἄνεμος, ἀνέμου, ὁ|wind|n
+ἄνευ + gen|without|r
+ἀνήρ, ἀνδρός, ὁ|man, husband|n
+ἄνθρωπος, ἀνθρώπου, ὁ|man, human being|n
+ἄξιος, ἀξία, ἄξιον + gen|worthy of, deserving|a
+ἀπό + gen|from, away from|r
+ἀποθνῄσκω, ἀποθανοῦμαι, ἀπέθανον|I die, am killed|v
+ἀποκρίνομαι, ἀποκρινοῦμαι, ἀπεκρινάμην|I answer, reply|v
+ἀποκτείνω, ἀποκτενῶ, ἀπέκτεινα|I kill|v
+ἆρα|(introduces a yes or no question)|o
+ἀρχή, ἀρχῆς, ἡ|beginning; rule, power, empire|n
+ἄρχω + gen|I rule|v
+ἄρχομαι + gen|I begin|v
+ἄρχων, ἄρχοντος, ὁ|ruler, magistrate|n
+ἀσθενής, ἀσθενές|weak|a
+ἀσπίς, ἀσπίδος, ἡ|shield|n
+ἀσφαλής, ἀσφαλές|safe|a
+αὖθις|again, in turn|o
+αὐτός, αὐτή, αὐτό|self (himself, herself, itself)|p
+ὁ αὐτός, ἡ αὐτή, τὸ αὐτό|the same|p
+αὐτόν, αὐτήν, αὐτό|him, her, it; plural them|p
+ἀφικνέομαι, ἀφίξομαι, ἀφικόμην|I arrive|v
+βαίνω, βήσομαι, ἔβην|I go|v
+βάλλω, βαλῶ, ἔβαλον, ἐβλήθην|I throw; hit, pelt|v
+βάρβαροι, βαρβάρων, οἱ|foreigners, non-Greeks|n
+βασιλεύς, βασιλέως, ὁ|king|n
+βία, βίας, ἡ|force, violence, strength|n
+βίβλος, βίβλου, ἡ|book|n
+βίος, βίου, ὁ|life|n
+βλάπτω|I harm, damage|v
+βοάω|I shout|v
+βοή, βοῆς, ἡ|shout|n
+βοηθέω + dat|I help, come to help|v
+βουλή, βουλῆς, ἡ|plan; council|n
+βούλομαι, βουλήσομαι, ἐβουλήθην|I want, wish|v
+βραδύς, βραδεῖα, βραδύ|slow|a
+γάρ|for, because|o
+γε|at least, at any rate, even|o
+γελάω, γελάσομαι, ἐγέλασα|I laugh|v
+γέρων, γέροντος, ὁ|old man|n
+γῆ, γῆς, ἡ|land, earth|n
+γίγνομαι, γενήσομαι, ἐγενόμην|I become, happen|v
+γιγνώσκω, γνώσομαι, ἔγνων, ἐγνώσθην|I get to know, realise, understand|v
+γλῶσσα, γλώσσης, ἡ|tongue, language|n
+γράφω|I write, draw|v
+γυνή, γυναικός, ἡ|woman, wife|n
+δακρύω|I cry, weep|v
+δέ|but, and|o
+δεῖ, δεήσει, ἐδέησε + acc + infin|it is necessary, (I) must|v
+δεινός, δεινή, δεινόν|terrible; strange; clever|a
+δεῖπνον, δείπνου, τό|dinner, meal|n
+δέκα|ten|o
+δένδρον, δένδρου, τό|tree|n
+δεσπότης, δεσπότου, ὁ|master|n
+δεύτερος, δευτέρα, δεύτερον|second|a
+δέχομαι, δέξομαι, ἐδεξάμην|I receive, welcome|v
+δή|indeed|o
+δῆμος, δήμου, ὁ|people, community|n
+διά + acc|because of|r
+διὰ τί;|why?|o
+διά + gen|through|r
+δι’ ὀλίγου|soon|o
+διαφθείρω, διαφθερῶ, διέφθειρα, διεφθάρην|I destroy, corrupt|v
+δίδωμι, δώσω, ἔδωκα|I give|v
+δίκαιος, δικαία, δίκαιον|just, fair, upright|a
+διδάσκω, διδάξω, ἐδίδαξα, ἐδιδάχθην|I teach|v
+διότι|because|o
+διώκω|I chase, pursue; prosecute|v
+δοκεῖ μοι, δόξει, ἔδοξε|it seems good to me, I decide|v
+δοῦλος, δούλου, ὁ|slave|n
+δοῦναι (from δίδωμι)|to give (aorist infinitive)|v
+δύο|two|o
+δυστυχής, δυστυχές|unlucky|a
+δῶρον, δώρου, τό|gift, present|n
+ἐάν|if|o
+ἑαυτόν, ἑαυτήν, ἑαυτό|himself, herself, itself; plural themselves|p
+ἐγώ, ἐμοῦ|I, me|p
+ἐθέλω, ἐθελήσω, ἠθέλησα|I am willing, wish|v
+εἰ|if|o
+εἰδέναι (from οἶδα)|to know|v
+εἰδώς, εἰδυῖα, εἰδός (from οἶδα)|knowing|v
+εἰμί, ἔσομαι, ἦν (imperfect)|I am|v
+εἶμι|I shall go|v
+εἰρήνη, εἰρήνης, ἡ|peace|n
+εἰς + acc|into, to|r
+εἰς τοσοῦτον|to such an extent|o
+εἷς, μία, ἕν|one|a
+εἰσβάλλω|I throw into; invade|v
+ἐκ, ἐξ + gen|out of, from|r
+ἕκαστος, ἑκάστη, ἕκαστον|each|a
+ἐκεῖ|there|o
+ἐκεῖνος, ἐκείνη, ἐκεῖνο|that; plural those|p
+ἐκκλησία, ἐκκλησίας, ἡ|assembly, meeting|n
+ἐκφεύγω|I escape|v
+ἐλεύθερος, ἐλευθέρα, ἐλεύθερον|free|a
+Ἑλλάς, Ἑλλάδος, ἡ|Greece|n
+Ἕλλην, Ἕλληνος, ὁ|a Greek|n
+ἐλπίζω, ἐλπιῶ, ἤλπισα|I hope, expect|v
+ἐμός, ἐμή, ἐμόν|my|a
+ἐν + dat|in, among|r
+ἐνθάδε|here|o
+ἐννέα|nine|o
+ἔνοικος, ἐνοίκου, ὁ|inhabitant|n
+ἕξ|six|o
+ἔξεστι(ν) μοι|I am allowed, it is possible for me|v
+ἐπεί|when, since|o
+ἔπειτα|then, afterwards|o
+ἐπί + acc|against, onto, at|r
+ἐπιστολή, ἐπιστολῆς, ἡ|letter|n
+ἕπομαι, ἕψομαι, ἑσπόμην + dat|I follow|v
+ἑπτά|seven|o
+ἔργον, ἔργου, τό|work, deed, task|n
+ἔρχομαι, εἶμι, ἦλθον|I come, go|v
+ἐρωτάω, ἐρωτήσω, ἠρόμην (or ἠρώτησα)|I ask (a question)|v
+ἐσθίω, ἔδομαι, ἔφαγον|I eat|v
+ἑσπέρα, ἑσπέρας, ἡ|evening|n
+ἔτι|still, yet|o
+ἑτοῖμος, ἑτοίμη, ἑτοῖμον|ready|a
+ἔτος, ἔτους, τό|year|n
+εὖ|well|o
+εὐθύς|immediately, at once|o
+εὑρίσκω, εὑρήσω, ηὗρον, ηὑρέθην|I find|v
+εὐρύς, εὐρεῖα, εὐρύ|wide, broad|a
+εὐτυχής, εὐτυχές|lucky, fortunate|a
+ἔφη (from φημί)|he said, she said|v
+ἐχθρός, ἐχθρά, ἐχθρόν|hostile|a
+ἐχθρός, ἐχθροῦ, ὁ|(personal) enemy|n
+ἔχω, ἕξω, ἔσχον (imperfect εἶχον)|I have|v
+ἕως|while, until|o
+Ζεύς, Διός, ὁ|Zeus|n
+ζητέω|I look for, seek|v
+ἤ|or; than|o
+ἤ … ἤ|either … or|o
+ἡγεμών, ἡγεμόνος, ὁ|leader, guide|n
+ἤδη|already, by now|o
+ἡδύς, ἡδεῖα, ἡδύ|sweet, pleasant|a
+ἡμεῖς, ἡμῶν|we, us|p
+ἡμέρα, ἡμέρας, ἡ|day|n
+ἡμέτερος, ἡμετέρα, ἡμέτερον|our|a
+θάλασσα, θαλάσσης, ἡ|sea|n
+θάνατος, θανάτου, ὁ|death|n
+θάπτω, θάψω, ἔθαψα|I bury|v
+θαυμάζω|I am amazed at, admire|v
+θεά, θεᾶς, ἡ|goddess|n
+θεός, θεοῦ, ὁ|god|n
+θυγάτηρ, θυγατρός, ἡ|daughter|n
+θύρα, θύρας, ἡ|door|n
+θύω|I sacrifice|v
+ἰατρός, ἰατροῦ, ὁ|doctor|n
+ἰέναι (from εἶμι)|to go|v
+ἱερόν, ἱεροῦ, τό|temple|n
+ἱερός, ἱερά, ἱερόν|sacred, holy|a
+ἵνα + subjunctive or optative|in order that, in order to|o
+ἱππεύς, ἱππέως, ὁ|cavalryman; plural cavalry|n
+ἵππος, ἵππου, ὁ|horse|n
+ἰσχυρός, ἰσχυρά, ἰσχυρόν|strong|a
+ἰών, ἰοῦσα, ἰόν (from εἶμι)|going|v
+καθεύδω|I sleep|v
+καθίζω, καθιῶ, ἐκάθισα|I sit down, make to sit|v
+καί|and, also, even|o
+καίπερ + participle|although|o
+καίω, καύσω, ἔκαυσα, ἐκαύθην|I burn|v
+κακός, κακή, κακόν|bad, wicked, cowardly|a
+καλέω, καλῶ, ἐκάλεσα, ἐκλήθην|I call|v
+καλός, καλή, καλόν|beautiful, fine|a
+κατά + acc|down, along; according to|r
+κατὰ γῆν|by land|o
+κατὰ θάλασσαν|by sea|o
+κατά + gen|down from|r
+κελεύω|I order|v
+κεφαλή, κεφαλῆς, ἡ|head|n
+κίνδυνος, κινδύνου, ὁ|danger|n
+κλέπτω, κλέψω, ἔκλεψα, ἐκλάπην|I steal|v
+κολάζω|I punish|v
+κόπτω, κόψω, ἔκοψα|I cut, knock|v
+κρύπτω|I hide (something)|v
+κρύπτομαι|I hide (myself)|v
+κτάομαι, κτήσομαι, ἐκτησάμην|I obtain, get|v
+κωλύω + infin|I prevent, stop (someone doing)|v
+λάθρᾳ|secretly|o
+Λακεδαιμόνιοι, Λακεδαιμονίων, οἱ|the Spartans|n
+λαμβάνω, λήψομαι, ἔλαβον, ἐλήφθην|I take, capture|v
+λέγω, ἐρῶ, εἶπον, ἐρρήθην|I say, speak, tell|v
+λείπω, λείψω, ἔλιπον, ἐλείφθην|I leave, leave behind|v
+λίθος, λίθου, ὁ|stone|n
+λιμήν, λιμένος, ὁ|harbour|n
+λόγος, λόγου, ὁ|word, speech, story, reason|n
+λύω|I set free, untie|v
+μάλιστα|especially, very much|o
+μᾶλλον|more, rather|o
+μανθάνω, μαθήσομαι, ἔμαθον|I learn|v
+μάχη, μάχης, ἡ|battle|n
+μάχομαι, μαχοῦμαι, ἐμαχεσάμην|I fight|v
+μέγας, μεγάλη, μέγα|big, great|a
+μέλλω, μελλήσω, ἐμέλλησα + fut infin|I intend, am about to; hesitate|v
+μέν … δέ|on the one hand … on the other|o
+μέντοι|however|o
+μένω, μενῶ, ἔμεινα|I stay, wait for|v
+μετά + acc|after|r
+μετά + gen|with|r
+μή|not|o
+μηδείς, μηδεμία, μηδέν|no one, nothing|p
+μηδέποτε|never|o
+μήτε … μήτε|neither … nor|o
+μήτηρ, μητρός, ἡ|mother|n
+μικρός, μικρά, μικρόν|small, little|a
+μισέω|I hate|v
+μόνος, μόνη, μόνον|alone, only|a
+μόνον|only|o
+μῦθος, μύθου, ὁ|story|n
+μῶρος, μώρα, μῶρον|foolish, stupid|a
+ναῦς, νεώς, ἡ|ship|n
+ναύτης, ναύτου, ὁ|sailor|n
+ναυτικόν, ναυτικοῦ, τό|fleet|n
+νεανίας, νεανίου, ὁ|young man|n
+νεκρός, νεκροῦ, ὁ|corpse|n
+νέος, νέα, νέον|young, new|a
+νῆσος, νήσου, ἡ|island|n
+νικάω|I win, conquer|v
+νίκη, νίκης, ἡ|victory|n
+νομίζω, νομιῶ, ἐνόμισα|I think, believe|v
+νόμος, νόμου, ὁ|law, custom|n
+νόσος, νόσου, ἡ|illness, disease|n
+νῦν|now|o
+νύξ, νυκτός, ἡ|night|n
+ξένος, ξένου, ὁ|stranger, foreigner, guest|n
+ξίφος, ξίφους, τό|sword|n
+ὁ, ἡ, τό|the|p
+ὅδε, ἥδε, τόδε|this; plural these|p
+ὁδός, ὁδοῦ, ἡ|road, way, journey|n
+οἶδα|I know|v
+οἰκέω|I live (in), inhabit|v
+οἰκία, οἰκίας, ἡ|house|n
+οἶνος, οἴνου, ὁ|wine|n
+οἷός τ’ εἰμί|I am able, I can|v
+ὀκτώ|eight|o
+ὀλίγος, ὀλίγη, ὀλίγον|little, a small amount of|a
+ὀλίγοι, ὀλίγαι, ὀλίγα|few|a
+ὄνομα, ὀνόματος, τό|name|n
+ὅπλα, ὅπλων, τά|weapons, armour|n
+ὁράω, ὄψομαι, εἶδον|I see|v
+ὀργίζομαι, ὀργιοῦμαι, ὠργίσθην + dat|I get angry with|v
+ὄρος, ὄρους, τό|mountain|n
+ὅς, ἥ, ὅ|who, which|p
+ὅτι|that|o
+οὐ, οὐκ, οὐχ|not|o
+οὐδείς, οὐδεμία, οὐδέν|no one, nothing|p
+οὐδέποτε|never|o
+οὔτε … οὔτε|neither … nor|o
+οὖν|therefore, and so|o
+οὐρανός, οὐρανοῦ, ὁ|sky, heaven|n
+οὗτος, αὕτη, τοῦτο|this; plural these|p
+οὕτω, οὕτως|so, in this way|o
+παῖς, παιδός, ὁ/ἡ|child, boy, girl|n
+πάλαι|long ago|o
+παρά + acc|along; contrary to; to|r
+παρά + gen|from (a person)|r
+παρασκευάζω|I prepare|v
+παρέχω|I provide, cause|v
+πᾶς, πᾶσα, πᾶν|all, every|a
+πάσχω, πείσομαι, ἔπαθον|I suffer|v
+πατήρ, πατρός, ὁ|father|n
+παύω|I stop (something)|v
+παύομαι|I stop, cease from|v
+πείθω|I persuade|v
+πείθομαι, πείσομαι + dat|I obey|v
+πειράομαι, πειράσομαι, ἐπειρασάμην|I try|v
+πέμπτος, πέμπτη, πέμπτον|fifth|a
+πέμπω|I send|v
+πέντε|five|o
+περί + acc|around|r
+περί + gen|about, concerning|r
+πίνω, πιοῦμαι, ἔπιον|I drink|v
+πίπτω, πεσοῦμαι, ἔπεσον|I fall|v
+πιστεύω + dat|I trust, believe|v
+πιστός, πιστή, πιστόν|faithful, reliable|a
+πλέω, πλεύσομαι, ἔπλευσα|I sail|v
+πλήν + gen|except|r
+πλοῖον, πλοίου, τό|boat|n
+πλούσιος, πλουσία, πλούσιον|rich|a
+ποιέω|I do, make|v
+ποῖος, ποία, ποῖον|what sort of?|a
+πόλεμος, πολέμου, ὁ|war|n
+πολέμιοι, πολεμίων, οἱ|the enemy|n
+πόλις, πόλεως, ἡ|city, city-state|n
+πολίτης, πολίτου, ὁ|citizen|n
+πολλάκις|often|o
+πολύς, πολλή, πολύ|much|a
+πολλοί, πολλαί, πολλά|many|a
+πορεύομαι, πορεύσομαι, ἐπορεύθην|I march, travel|v
+πόσος, πόση, πόσον|how big? how much?|a
+πόσοι, πόσαι, πόσα|how many?|a
+ποταμός, ποταμοῦ, ὁ|river|n
+πότε|when?|o
+ποῦ|where?|o
+ποῖ|where to?|o
+πόθεν|where from?|o
+πούς, ποδός, ὁ|foot|n
+πράσσω, πράξω, ἔπραξα|I do; fare|v
+πρό + gen|before, in front of|r
+πρός + acc|to, towards, against|r
+προσβάλλω + dat|I attack|v
+πρότερον|before, previously|o
+πρῶτος, πρώτη, πρῶτον|first|a
+πρῶτον|at first|o
+πύλη, πύλης, ἡ|gate|n
+πυνθάνομαι, πεύσομαι, ἐπυθόμην|I find out, ask|v
+πῦρ, πυρός, τό|fire|n
+πῶς|how?|o
+ῥᾴδιος, ῥᾳδία, ῥᾴδιον|easy|a
+σιγή, σιγῆς, ἡ|silence|n
+σῖτος, σίτου, ὁ|food, corn|n
+σοφός, σοφή, σοφόν|wise, clever|a
+στρατηγός, στρατηγοῦ, ὁ|general, commander|n
+στρατιά, στρατιᾶς, ἡ|army|n
+στρατιώτης, στρατιώτου, ὁ|soldier|n
+σύ, σοῦ|you (singular)|p
+σός, σή, σόν|your (of one person)|a
+συλλέγω, συλλέξω, συνέλεξα|I collect, gather|v
+σύμμαχοι, συμμάχων, οἱ|allies|n
+συμφορά, συμφορᾶς, ἡ|misfortune, disaster|n
+σῴζω, σώσω, ἔσωσα, ἐσώθην|I save|v
+σῶμα, σώματος, τό|body|n
+ταχύς, ταχεῖα, ταχύ|quick, fast|a
+… τε … καί|both … and|o
+τεῖχος, τείχους, τό|(city) wall|n
+τέλος|at last, in the end|o
+τέσσαρες, τέσσαρα|four|a
+τέταρτος, τετάρτη, τέταρτον|fourth|a
+τιμάω|I honour, respect|v
+τιμή, τιμῆς, ἡ|honour|n
+τις, τι|a certain, someone, something|p
+τίς; τί;|who? which? what?|p
+τοιοῦτος, τοιαύτη, τοιοῦτο|such, of such a kind|a
+τόπος, τόπου, ὁ|place|n
+τοσοῦτοι, τοσαῦται, τοσαῦτα|so many|a
+τοσοῦτος, τοσαύτη, τοσοῦτο|so great|a
+τότε|then, at that time|o
+τρεῖς, τρία|three|a
+τρέχω, δραμοῦμαι, ἔδραμον|I run|v
+τρίτος, τρίτη, τρίτον|third|a
+τύχη, τύχης, ἡ|chance, luck, fortune|n
+ὕδωρ, ὕδατος, τό|water|n
+υἱός, υἱοῦ, ὁ|son|n
+ὕλη, ὕλης, ἡ|wood, forest|n
+ὑμεῖς, ὑμῶν|you (plural)|p
+ὑμέτερος, ὑμετέρα, ὑμέτερον|your (of more than one person)|a
+ὑπέρ + gen|on behalf of|r
+ὑπισχνέομαι, ὑποσχήσομαι, ὑπεσχόμην|I promise|v
+ὕπνος, ὕπνου, ὁ|sleep|n
+ὑπό + gen|by (a person)|r
+ὕστερον|later|o
+ὑψηλός, ὑψηλή, ὑψηλόν|high|a
+φαίνομαι, φανοῦμαι, ἐφάνην|I seem, appear|v
+φέρω, οἴσω, ἤνεγκα, ἠνέχθην|I carry, endure|v
+φεύγω, φεύξομαι, ἔφυγον|I flee, run away|v
+φημί, φήσω, ἔφην|I say|v
+φιλέω|I love, like|v
+φίλη, φίλης, ἡ|friend (female)|n
+φίλος, φίλου, ὁ|friend (male)|n
+φοβέομαι, φοβήσομαι, ἐφοβήθην|I am afraid, fear|v
+φόβος, φόβου, ὁ|fear|n
+φονεύω|I murder, kill|v
+φύλαξ, φύλακος, ὁ|guard|n
+φυλάσσω|I guard|v
+φωνή, φωνῆς, ἡ|voice|n
+χαλεπός, χαλεπή, χαλεπόν|difficult, harsh|a
+χειμών, χειμῶνος, ὁ|storm; winter|n
+χείρ, χειρός, ἡ|hand|n
+χράομαι, χρήσομαι, ἐχρησάμην + dat|I use, treat|v
+χρή + acc + infin|it is necessary, (I) must|v
+χρήματα, χρημάτων, τά|money, goods|n
+χρήσιμος, χρησίμη, χρήσιμον|useful|a
+χρόνος, χρόνου, ὁ|time|n
+χρυσός, χρυσοῦ, ὁ|gold|n
+χώρα, χώρας, ἡ|country, land|n
+ὦ|O … (speaking to someone)|o
+ὡς|when, as, because|o
+ὡς τάχιστα|as quickly as possible|o
+ὥστε|that, so that (result)|o
+`.trim().split('\n').map(l=>{const [g,m,k]=l.split('|');return {g,m,k,h:g.split(/[ ,(]/)[0]};});
+// Vocabulary sets. Item: [Greek as in the list above, form to learn with it, accepted answers for the meaning, how to remember it].
+// Every "comes from" here is a real derivation, because question 9 asks for them.
+const SETS=[
+ {id:'verbs1',name:'First verbs, with their aorists',why:'14 verbs you need for both past tenses',topic:'past',items:[
+  ['διώκω','ἐδίωξα','chase,pursue,prosecute','No English word comes from this one. In a law court it means “prosecute”: chasing someone through the courts.'],
+  ['φυλάσσω','ἐφύλαξα','guard','**Prophylactic**: a medicine that guards you against a disease. The noun φύλαξ, guard, is on the list too.'],
+  ['γράφω','ἔγραψα','write,draw','**Autograph**, **biography**, **graph**: all things written or drawn.'],
+  ['πέμπω','ἔπεμψα','send,escort','**Pomp**: it comes from πομπή, a procession, where people are sent along together.'],
+  ['κελεύω','ἐκέλευσα','order,command','No common English word. Learn it with an infinitive after it: ἐκέλευσε διώκειν, he ordered (someone) to chase.'],
+  ['κρύπτω','ἔκρυψα','hide,conceal','**Cryptic**: with a hidden meaning. **Encrypt**: to hide a message in code.'],
+  ['θαυμάζω','ἐθαύμασα','admire,am amazed at,be amazed at,wonder at,am amazed','**Thaumaturge**: a rare word for someone who works wonders.'],
+  ['ἀκούω','ἤκουσα','hear,listen,listen to','**Acoustic**: to do with hearing and sound.'],
+  ['λαμβάνω','ἔλαβον','take,capture,catch','**Syllable**: letters that are “taken together”.'],
+  ['βάλλω','ἔβαλον','throw,hit,pelt,throw at','**Ballistic**: to do with things thrown or fired.'],
+  ['λείπω','ἔλιπον','leave,leave behind','**Eclipse**: the sun “leaves” its place in the sky.'],
+  ['φεύγω','ἔφυγον','run away,flee,escape','Think of a **fugitive**. That word is Latin, a cousin of the Greek, so don’t use it as a derivation in the exam.'],
+  ['μανθάνω','ἔμαθον','learn','**Maths**: at first it just meant “things learnt”. A **polymath** has learnt many things.'],
+  ['εὑρίσκω','ηὗρον','find,discover','**Eureka!** “I have found it!”, as Archimedes is said to have shouted in his bath.']
+ ]}
+];
