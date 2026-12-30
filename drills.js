@@ -29,42 +29,59 @@ function spot(el,verbs,o){
    $('#sp-fb').innerHTML=`<div class="after"><div><p><span class="${ok?'good':'miss'}">${ok?'Correct.':'Not quite.'}</span> <span class="et">${`<span class="gk" lang="grc" style="font-size:24px">${parts(c)}</span>`}</span></p><p>${greek(how)}</p><p>${two?`${greek('The ending -ον')} is both “I” and “they”, so either is right here. In a passage, look for the subject.`:`${greek(`The ending -${c.split('|')[2]}`)} is “${WHO[f.i]}”.`}</p><p>So it means <b>${fits.map(([T,i])=>english(v,T,i)).join('</b> or <b>')}</b>.</p><button class="main" id="sp-nx">${run.n<N?'Next form':'See your score'}</button></div><div class="scroll">${endings({kind:'v',cols:TEN.map(T=>[T[0].toUpperCase()+T.slice(1),v[T]])},fits.map(([T,i])=>TEN.indexOf(T)+PERSONS[i][0]),true)}</div></div>`;
    $('#sp-nx').onclick=()=>run.n<N?ask():end();$('#sp-nx').focus({preventScroll:true});};
  };
- const end=()=>{el.onclick=null;o.keep(run.ok);el.innerHTML=`<p class="stem" style="font-size:21px;font-weight:700">You got ${run.ok} out of ${N}.</p><p>${run.ok===N?'Every one right.':run.ok>6?'Nearly there. Go again, and the forms will be different.':'Look back at the three checks, then go again.'}</p><div class="ctl"><button class="main" id="sp-ag">Go again</button><a href="#past-learn" data-to="which">The three checks</a></div>`;$('#sp-ag').onclick=()=>{run={n:0,ok:0,seen:new Set(),again:[]};ask();};};
+ const end=()=>{el.onclick=null;o.keep(run.ok);el.innerHTML=`<p class="stem" style="font-size:21px;font-weight:700">You got ${run.ok} out of ${N}.</p><p>${run.ok===N?'Every one right.':run.ok>6?'Nearly there. Go again, and the forms will be different.':'Look back at the three checks, then go again.'}</p><div class="ctl"><button class="main" id="sp-ag">Go again</button><a href="#past-learn" data-to="checks">The three checks</a></div>`;$('#sp-ag').onclick=()=>{run={n:0,ok:0,seen:new Set(),again:[]};ask();};};
  intro();
 }
 
-// ---- Fill in a table from memory. Some gaps first, then every ending.
-function fill(el,ids,o){
- let id=ids[0], all=false;
- const draw=()=>{const t=byId(id),c=t.cols[0][1],gaps=all?[0,1,2,3,4,5]:shuffle([0,1,2,3,4,5]).slice(0,3);
-  el.innerHTML=`<div class="pick" id="fl-t" role="group" aria-label="Table">${ids.map(i=>`<button data-i="${i}" aria-pressed="${i===id}">${byId(i).name}${o.done(i)?' ✓':''}</button>`).join('')}</div><div class="pick" id="fl-n" role="group" aria-label="How much to fill in"><button data-n="" aria-pressed="${!all}">Three gaps</button><button data-n="1" aria-pressed="${all}">Every ending</button></div>
-  <p>${gk(t.of)}, ${t.say}. Type the endings. Your ordinary keyboard types Greek here (h is η, w is ω, u is υ), and accents don’t matter.</p>
-  <table class="et fill"><tbody>${PERSONS.map(([k,n],i)=>{const [a,s,e]=c[i].split('|');return `<tr${i===3?' class="pl1"':''}><th scope="row">${n}</th><td class="gk" lang="grc">${a?`<i class="au">${a}</i>`:''}<i class="ste">${s}</i>${gaps.includes(i)?`<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ending for ${n}">`:`<i class="en">${e}</i>`}<small></small></td></tr>`;}).join('')}</tbody></table>
-  <div class="keys" id="fl-k" aria-label="Greek letters">${[...'αειοηωυμνσςτ'].map(x=>`<button class="gk" tabindex="-1">${x}</button>`).join('')}<button tabindex="-1" data-del aria-label="Delete">⌫</button></div><div class="ctl"><button class="main" id="fl-ok">Check</button><p id="fl-s" role="status"></p></div>`;
-  const ins=$$('input',el);let cur=ins[0];ins.forEach((x,n)=>{greekBox(x);x.onfocus=()=>cur=x;x.onkeydown=e=>{if(e.key==='Enter')ins[n+1]?ins[n+1].focus():$('#fl-ok').click();};});
-  $('#fl-k').onmousedown=e=>e.preventDefault();$('#fl-k').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur.value=toGreek(b.hasAttribute('data-del')?cur.value.slice(0,-1):cur.value+b.textContent);};
-  $('#fl-t').onclick=e=>{const b=e.target.closest('button');if(b){id=b.dataset.i;all=false;draw();}};
-  $('#fl-n').onclick=e=>{const b=e.target.closest('button');if(b){all=!!b.dataset.n;draw();}};
-  let first=true;
-  $('#fl-ok').onclick=()=>{let bad=0;for(const x of ins){const e=c[+x.dataset.i].split('|')[2],w=[e.replace('(ν)',''),e.replace('(ν)','ν')].map(bare),ok=w.includes(bare(x.value.replace(/[()]/g,'')));x.className=ok?'right':'wrong';x.nextElementSibling.innerHTML=ok?'':`it is <b class="gk">-${e}</b>`;if(!ok)bad++;}
-   $('#fl-s').innerHTML=bad?`<span class="miss">${ins.length-bad} of ${ins.length}.</span> Look at the answers, then type those again.`:`<span class="good">All right.</span> ${first&&all?'From memory, too.':all?'Now try it again without help.':'Now try every ending.'}`;
-   if(!bad&&first&&all)o.keep(id);
-   first=false;$('#fl-ok').textContent=bad?'Try those again':all?'Do it again':'Every ending';
-   $('#fl-ok').onclick=bad?()=>{ins.forEach(x=>{x.nextElementSibling.innerHTML='';if(x.className==='wrong')x.value='';x.className='';});$('#fl-ok').textContent='Check';$('#fl-ok').onclick=check;ins.find(x=>!x.value)?.focus();}:()=>{all=true;draw();$('input',el).focus({preventScroll:true});};};
-  const check=$('#fl-ok').onclick;};
- draw();
+// ---- Who is doing it? One tense only: a form in, a person out, then its place in that tense's table.
+function who(el,T,o){
+ const N=8, t=T.tense, tab=byId(T.table); let run;
+ const start=()=>{run={n:0,ok:0,seen:new Set()};ask();};
+ const intro=()=>{el.innerHTML=`<p>${N} forms, all ${tab.name.toLowerCase()}. Say who is doing it.${o.best()!=null?` Your best is <b>${o.best()} out of ${N}</b>.`:''}</p><button class="main" id="wh-go">Start</button>`;$('#wh-go').onclick=start;};
+ const ask=()=>{let v,i;do{v=verb(any(T.drill));i=Math.random()*6|0;}while(run.seen.has(plain(v[t][i])));const c=v[t][i],form=plain(c).replace('(ν)','');run.seen.add(plain(c));const fits=v[t].map((x,j)=>x===c?j:-1).filter(j=>j>=0);
+  el.innerHTML=`<div class="track"><i style="width:${run.n/N*100}%"></i></div><p class="pts">${run.n+1} of ${N} · from ${gk(v.g)}, ${v.base}</p><span class="gk big" lang="grc">${form}</span><div class="pick six" role="group" aria-label="Who">${WHO.map((w,j)=>`<button data-i="${j}" aria-pressed="false">${w}</button>`).join('')}</div><div id="wh-fb" aria-live="polite"></div>`;
+  $('.six',el).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=fits.includes(+b.dataset.i);b.setAttribute('aria-pressed','true');$$('.six button',el).forEach(x=>{x.disabled=true;if(fits.includes(+x.dataset.i))x.classList.add('right');});if(!ok)b.classList.add('wrong');run.n++;if(ok)run.ok++;
+   $('#wh-fb').innerHTML=`<div class="after"><div><p><span class="${ok?'good':'miss'}">${ok?'Correct.':'Not quite.'}</span></p><p><b>${fits.map(j=>english(v,t,j)).join('</b> or <b>')}</b></p>${fits.length>1?`<p>${greek('The ending -ον')} is both, so either is right here.</p>`:''}<button class="main" id="wh-nx">${run.n<N?'Next':'See your score'}</button></div><div>${endings({kind:'v',cols:[[tab.name,v[t]]]},fits.map(j=>'0'+PERSONS[j][0]),true)}</div></div>`;
+   $('#wh-nx').onclick=()=>run.n<N?ask():end();$('#wh-nx').focus({preventScroll:true});};};
+ const end=()=>{o.keep(run.ok);el.innerHTML=`<p style="font-size:21px;font-weight:700">You got ${run.ok} out of ${N}.</p><button class="main" id="wh-go">Go again</button>`;$('#wh-go').onclick=start;};
+ intro();
 }
 
+// ---- Look, cover, write, check. rows: [label, start of the word, what to write]. Six rows are learnt as three, three, then all six.
+function lcwc(el,rows,o){
+ const n=rows.length, rounds=n>4?[rows.slice(0,3),rows.slice(3),rows]:[rows]; let r=0, set=rounds[0], missed=[];
+ const names=n>4?[o.half?.[0]||'First three',o.half?.[1]||'The rest',o.half?.[2]||`All ${n} from memory`]:['All of them'];
+ const head=k=>`<div class="lch"><b>${names[r]}</b><ol>${['Look','Cover and write','Check'].map((x,i)=>`<li${i===k?' aria-current="step"':''}>${x}</li>`).join('')}</ol></div>`;
+ const line=(x,cell,c='')=>`<tr class="${c}"><th scope="row">${greek(x[0])}</th><td class="gk" lang="grc">${x[1]}${cell}</td></tr>`;
+ const goal=x=>`<i class="en">${x[2]}</i>`;
+ const focus=b=>b.focus({preventScroll:true});
+ const look=()=>{el.innerHTML=`${head(0)}<table class="et lct"><tbody>${set.map(x=>line(x,goal(x),missed.includes(x)?'mis':'')).join('')}</tbody></table><p class="tip">${missed.length?'Look hardest at the ones marked.':'Read each one aloud. Take as long as you like.'}</p><button class="main" data-go>Cover it</button>`;$('[data-go]',el).onclick=write;};
+ const write=()=>{el.innerHTML=`${head(1)}<form><table class="et lct"><tbody>${set.map((x,i)=>line(x,`<input data-i="${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${x[0].replace(/<[^>]+>/g,'')}">`)).join('')}</tbody></table><div class="keys" aria-label="Greek letters">${[...(o.keys||'αειοηωυμνσςτ')].map(k=>`<button type="button" class="gk" tabindex="-1">${k}</button>`).join('')}<button type="button" tabindex="-1" data-del aria-label="Delete">⌫</button></div><p class="tip">Your keyboard types Greek here: h is η, w is ω${o.keys?', q is θ, f is φ, x is χ':''}. Leave out accents.</p><div class="ctl"><button class="main">Check</button><button type="button" data-back>Look again</button></div></form>`;
+  const I=$$('input',el);let cur=I[0];I.forEach((x,i)=>{greekBox(x);x.onfocus=()=>cur=x;x.onkeydown=e=>{if(e.key==='Enter'&&I[i+1]){e.preventDefault();I[i+1].focus();}};});focus(I[0]);
+  const K=$('.keys',el);K.onmousedown=e=>e.preventDefault();K.onclick=e=>{const b=e.target.closest('button');if(b)cur.value=toGreek(b.hasAttribute('data-del')?cur.value.slice(0,-1):cur.value+b.textContent);};
+  $('[data-back]',el).onclick=look;$('form',el).onsubmit=e=>{e.preventDefault();check(I.map(x=>x.value));};};
+ const check=got=>{const ok=set.map((x,i)=>[x[2].replace('(ν)',''),x[2].replace('(ν)','ν')].map(noIota).includes(noIota(got[i].replace(/[()]/g,''))));missed=set.filter((x,i)=>!ok[i]);
+  const last=r===rounds.length-1, more=missed.length;
+  el.innerHTML=`${head(2)}<table class="et lct"><tbody>${set.map((x,i)=>line(x,`${goal(x)} <small>${ok[i]?'<span class="good">✓</span>':`<span class="miss">✗</span> ${got[i].trim()?`you wrote ${gk(bare(got[i]).replace(/σ(?!\p{L})/gu,'ς').replace(/[^\p{L}]/gu,''))}`:'left blank'}`}</small>`,ok[i]?'':'mis')).join('')}</tbody></table><p role="status"><span class="${more?'miss':'good'}">${more?`${set.length-more} of ${set.length}.`:'All right.'}</span> ${more?'Look again, then have another go.':last?'You know this one.':''}</p><div class="ctl"><button class="main" data-go>${more?'Look again':last?'Do it again':'Next: '+names[r+1].toLowerCase()}</button></div>`;
+  if(!more&&last)o.done?.();
+  $('[data-go]',el).onclick=()=>{if(!more){missed=[];r=last?rounds.length-1:r+1;set=rounds[r];last||r===rounds.length-1&&n>4?write():look();}else look();};focus($('[data-go]',el));};
+ look();
+}
+const lcTable=(el,id,o)=>{const t=byId(id);lcwc(el,PERSONS.map(([,n],i)=>{const [a,s,e]=t.cols[0][1][i].split('|');return [n,`<i class="au">${a}</i><i class="ste">${s}</i>`,e];}),{half:['Singular','Plural','All six'],...o});};
+const lcParts=(el,s,o)=>lcwc(el,s.split('; ').map(x=>{const [g,a,m]=x.split('=');return [`${g} <small>${m}</small>`,'',a];}),{keys:'αβγδεηθικλμνοπρσςτυφχω',...o});
+
 // ---- Sentences and stories. Tap a word for its meaning; your own translation, then ours.
-const GLOSS={τις:'τις, τι: a certain (after a noun)',τῇ:'ὁ, ἡ, τό: the (dative feminine singular)',τὴν:'ὁ, ἡ, τό: the (accusative feminine singular)',τὸν:'ὁ, ἡ, τό: the (accusative masculine singular)',τοῦ:'ὁ, ἡ, τό: of the (genitive masculine singular)',τοὺς:'ὁ, ἡ, τό: the (accusative masculine plural)',ὁ:'ὁ, ἡ, τό: the (nominative masculine singular)',οἱ:'ὁ, ἡ, τό: the (nominative masculine plural)',μὲν:'μέν … δέ: on the one hand … on the other (often just “and” or “but”)',δὲ:'δέ: but, and (always second in its phrase)',εἰς:'εἰς + accusative: into, to',ἐν:'ἐν + dative: in',καὶ:'καί: and'};
-const HEADS={δοῦλός:'δοῦλος',δοῦλος:'δοῦλος',δοῦλον:'δοῦλος',ἵππον:'ἵππος',στρατιῶται:'στρατιώτης',στρατιώτας:'στρατιώτης',πύλην:'πύλη',ξένου:'ξένος',φωνὴν:'φωνή',πολῖται:'πολίτης',λίθους:'λίθος',στρατηγὸς:'στρατηγός',ἐπιστολὴν:'ἐπιστολή',ἄγγελον:'ἄγγελος',εὐθὺς:'εὐθύς',χρυσὸν:'χρυσός',οἰκίᾳ:'οἰκία',ὕλῃ:'ὕλη',δεσπότης:'δεσπότης',διώκειν:'διώκω',τέλος:'τέλος',νῆσον:'νῆσος',νῦν:'νῦν',οὖν:'οὖν',φυλάσσουσιν:'φυλάσσω'};
+const GLOSS={τὰ:'ὁ, ἡ, τό: the (accusative neuter plural)',διὰ:'διὰ τί; why?',τί:'διὰ τί; why?',ἀεὶ:'ἀεί: always',πολλοὺς:'πολλοί, πολλαί, πολλά: many',τις:'τις, τι: a certain (after a noun)',τῇ:'ὁ, ἡ, τό: the (dative feminine singular)',τὴν:'ὁ, ἡ, τό: the (accusative feminine singular)',τὸν:'ὁ, ἡ, τό: the (accusative masculine singular)',τοῦ:'ὁ, ἡ, τό: of the (genitive masculine singular)',τοὺς:'ὁ, ἡ, τό: the (accusative masculine plural)',ὁ:'ὁ, ἡ, τό: the (nominative masculine singular)',οἱ:'ὁ, ἡ, τό: the (nominative masculine plural)',μὲν:'μέν … δέ: on the one hand … on the other (often just “and” or “but”)',δὲ:'δέ: but, and (always second in its phrase)',εἰς:'εἰς + accusative: into, to',ἐν:'ἐν + dative: in',καὶ:'καί: and'};
+const HEADS={πολλάκις:'πολλάκις',ἐπιστολὰς:'ἐπιστολή',δούλους:'δοῦλος',ὅπλα:'ὅπλα',λόγους:'λόγος',στρατιώτης:'στρατιώτης',λίθον:'λίθος',ὕλην:'ὕλη',δοῦλός:'δοῦλος',δοῦλος:'δοῦλος',δοῦλον:'δοῦλος',ἵππον:'ἵππος',στρατιῶται:'στρατιώτης',στρατιώτας:'στρατιώτης',πύλην:'πύλη',ξένου:'ξένος',φωνὴν:'φωνή',πολῖται:'πολίτης',λίθους:'λίθος',στρατηγὸς:'στρατηγός',ἐπιστολὴν:'ἐπιστολή',ἄγγελον:'ἄγγελος',εὐθὺς:'εὐθύς',χρυσὸν:'χρυσός',οἰκίᾳ:'οἰκία',ὕλῃ:'ὕλη',δεσπότης:'δεσπότης',διώκειν:'διώκω',τέλος:'τέλος',νῆσον:'νῆσος',νῦν:'νῦν',οὖν:'οὖν',φυλάσσουσιν:'φυλάσσω'};
 function gloss(w){ if(GLOSS[w]) return GLOSS[w]; let h=HEADS[w]; if(!h){ const v=VERBS.find(v=>['imperfect','aorist'].some(t=>v[t].some(c=>{const p=plain(c);return p.replace('(ν)','')===w||p.replace('(ν)','ν')===w;}))); h=v&&v.g; } const x=WORDS.find(x=>x.h===h); return x?`${x.g}: ${x.m}`:''; } // the verb’s dictionary form only: working out the tense is the exercise
 function sentences(el,list,o){
- el.innerHTML=list.map(([g],i)=>`<div class="sent" data-i="${i}"><p class="g gk" lang="grc"><span class="pts" style="font-family:inherit">${i+1}. </span>${g.replace(/[\u0300-\u036f\u0370-\u037d\u037f-\u03ff\u1f00-\u1fff’]+/g,m=>`<button class="w" aria-expanded="false">${m}</button>`)}</p><p class="gl" hidden aria-live="polite"></p><textarea aria-label="Your translation of sentence ${i+1}" placeholder="Your translation"></textarea><button data-show>Show the translation</button><div class="mod" hidden></div></div>`).join('');
- el.onclick=e=>{const s=e.target.closest('.sent');if(!s)return;const i=+s.dataset.i,[,en,why]=list[i],w=e.target.closest('.w');
-  if(w){const p=$('.gl',s),on=w.getAttribute('aria-expanded')==='true';$$('.w',s).forEach(x=>x.setAttribute('aria-expanded','false'));p.hidden=on;if(!on){w.setAttribute('aria-expanded','true');p.innerHTML=greek(gloss(w.textContent)||'Not on the list.');}return;}
-  if(e.target.closest('[data-show]')){const m=$('.mod',s),r=o.get(i);m.hidden=!m.hidden;e.target.textContent=m.hidden?'Show the translation':'Hide the translation';m.innerHTML=`<p class="t">${en}</p><p>${inline(why)}</p><div class="self" role="group" aria-label="How did you do?">${['Got it','Small slip','Missed it'].map((t,k)=>`<button data-r="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div>`;return;}
-  const r=e.target.closest('[data-r]');if(r){o.set(i,+r.dataset.r);$$('[data-r]',s).forEach(x=>x.setAttribute('aria-pressed',x===r));}};
+ let i=Math.max(0,list.findIndex((_,k)=>o.get(k)==null));
+ const draw=()=>{const [g,en,why]=list[i];el.innerHTML=`<p class="pts">Sentence ${i+1} of ${list.length}. Tap a word to look it up.</p><p class="g gk" lang="grc">${g.replace(/[\u0300-\u036f\u0370-\u037d\u037f-\u03ff\u1f00-\u1fff’]+/g,m=>`<button class="w" aria-expanded="false">${m}</button>`)}</p><p class="gl" hidden aria-live="polite"></p><textarea aria-label="Your translation" placeholder="Your translation"></textarea><button class="main" data-show>Check</button><div class="mod" hidden></div>`;
+  $('[data-show]',el).onclick=e=>{e.target.remove();const m=$('.mod',el);m.hidden=false;m.innerHTML=`<p class="t">${en}</p><p>${inline(why)}</p><div class="self" role="group" aria-label="How did you do?">${['Got it','Small slip','Missed it'].map((t,k)=>`<button data-r="${k}">${t}</button>`).join('')}</div>`;};};
+ el.onclick=e=>{const w=e.target.closest('.w'),r=e.target.closest('[data-r]');
+  if(w){const p=$('.gl',el),on=w.getAttribute('aria-expanded')==='true';$$('.w',el).forEach(x=>x.setAttribute('aria-expanded','false'));p.hidden=on;if(!on){w.setAttribute('aria-expanded','true');p.innerHTML=greek(gloss(w.textContent)||'Not on the list.');}}
+  if(r){o.set(i,+r.dataset.r);i++;if(i<list.length)draw();else{const ok=list.filter((_,k)=>o.get(k)===0).length;el.innerHTML=`<p style="font-size:21px;font-weight:700">Done. You got ${ok} of ${list.length} exactly right.</p><button class="main" data-re>Go through them again</button>`;$('[data-re]',el).onclick=()=>{i=0;draw();};}}};
+ draw();
 }
 
 // ---- Exam-style questions with tickable marks
@@ -75,27 +92,37 @@ function examqs(el,qs,o){
  el.onchange=e=>{const p=e.target.closest('.part');if(p&&e.target.matches('[type=checkbox]'))o.set(+p.dataset.id,$$('input:checked',p).map(x=>+x.dataset.k));};
 }
 
-// ---- Vocabulary trainer. A word is met, picked from four, then typed. After that it comes back after 1, 3, 7, 16 and 35 days.
+// ---- Vocabulary trainer. New words are shown a few at a time, then each word is asked once, on one screen, for whichever parts are chosen.
+// A word you miss comes back once more. After that it returns after 1, 3, 7, 16 and 35 days.
 const GAPS=[0,1,3,7,16,35], today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const wd=k=>(data.words||{})[k], allItems=SETS.flatMap(s=>s.items), due=()=>allItems.filter(x=>{const d=wd(x[0]);return d&&d.d<=today();});
-const mean=x=>WORDS.find(w=>w.h===x[0]).m;
-const typed=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^i /,'').replace(/^to /,'');
-const fits=(x,s)=>x[2].split(',').includes(typed(s));
-function trainer(el,items,o){
- // Each word that is new goes through three steps, four words at a time. Known words are only typed.
- const fresh=items.filter(x=>!wd(x[0])), old=items.filter(x=>wd(x[0])); let q=[...shuffle(old).map(x=>({x,k:'type'}))];
- for(let i=0;i<fresh.length;){const left=fresh.length-i,n=left===5?5:left<7&&left>4?3:Math.min(4,left),g=fresh.slice(i,i+n);i+=n;q.push(...g.map(x=>({x,k:'meet'})),...shuffle(g).map(x=>({x,k:'pick'})),...shuffle(g).map(x=>({x,k:'type'})),...shuffle(g).map(x=>({x,k:'aor'})));}
- const total=q.length,miss=new Set(),done=new Set(); let at=0;
- const head=()=>`<div class="track"><i style="width:${Math.min(100,at/(at+q.length)*100)}%"></i></div>`;
- const go=()=>{const s=q[0];if(!s)return end();({meet,pick,type,aor})[s.k](s.x);};
- const step=(ok,x,k)=>{at++;const s=q.shift();if(!ok){miss.add(x[0]);q.splice(Math.min(3,q.length),0,{...s});}
-  if(k==='type'&&!done.has(x[0])){done.add(x[0]);const d=wd(x[0]),b=ok&&!miss.has(x[0])?Math.min(5,(d?.b||0)+1):1;save('words',{[x[0]]:{b,d:today()+GAPS[b]}});}go();};
- const meet=x=>{el.innerHTML=`${head()}<p class="pts">New word</p><span class="gk big" lang="grc">${x[0]}</span><p style="font-size:21px;margin:0"><b>${mean(x)}</b></p><p>Aorist: <span class="gk" lang="grc" style="font-size:23px">${x[1]}</span></p><p class="hook">${inline(x[3])}</p><button class="main" id="tn">Next</button>`;$('#tn').onclick=()=>{at++;q.shift();go();};$('#tn').focus({preventScroll:true});};
- const said=(ok,x,k,extra='')=>{$('#tf').innerHTML=`<p><span class="${ok?'good':'miss'}">${ok?'Correct.':'Not quite.'}</span> ${extra}</p><p class="hook">${inline(x[3])}</p><div class="ctl"><button class="main" id="tn">Next</button>${!ok&&k==='type'?'<button id="tr">My answer was right</button>':''}</div>`;$('#tn').onclick=()=>step(ok,x,k);if($('#tr'))$('#tr').onclick=()=>step(true,x,k);$('#tn').focus({preventScroll:true});};
- const pick=x=>{const o4=shuffle([x,...shuffle(allItems.filter(y=>y!==x)).slice(0,3)]);el.innerHTML=`${head()}<p class="pts">What does it mean?</p><span class="gk big" lang="grc">${x[0]}</span><div class="opts qz">${o4.map(y=>`<button data-g="${y[0]}">${mean(y)}</button>`).join('')}</div><div id="tf" aria-live="polite"></div>`;$('.opts',el).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.g===x[0];$$('.opts button',el).forEach(z=>{z.disabled=true;if(z.dataset.g===x[0])z.classList.add('right');});if(!ok)b.classList.add('wrong');said(ok,x,'pick');};};
- const box=(x,k,cue,big,lab,test,ans)=>{el.innerHTML=`${head()}<p class="pts">${cue}</p><span class="gk big" lang="grc">${big}</span><form class="type"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${lab}" placeholder="${lab}"${k==='aor'?' class="gk" lang="grc"':''}><button class="main">Check</button></form><div id="tf" aria-live="polite"></div>`;const i=$('#ti');if(k==='aor')greekBox(i);i.focus({preventScroll:true});$('form',el).onsubmit=e=>{e.preventDefault();if(i.disabled)return;const ok=test(i.value);i.disabled=true;$('form button',el).remove();said(ok,x,k,ans);};};
- const type=x=>box(x,'type','Type the meaning',x[0],'In English',s=>fits(x,s),`${gk(x[0])}: <b>${mean(x)}</b>`);
- const aor=x=>box(x,'aor','Type its aorist (“I …” form). Accents don’t matter.',x[0],'Aorist',s=>noIota(s)===noIota(x[1]),`The aorist is <b>${gk(x[1])}</b>.`);
- const end=()=>{const bad=items.filter(x=>miss.has(x[0]));el.innerHTML=`<p style="font-size:21px;font-weight:700">Done: ${items.length} word${items.length>1?'s':''}.</p>${bad.length?`<p>These slipped at least once:</p><ul>${bad.map(x=>`<li>${gk(x[0]+', '+x[1])}: ${mean(x)}</li>`).join('')}</ul>`:'<p>No mistakes.</p>'}<p>Come back tomorrow and they’ll be waiting. Each time you get a word right, it stays away for longer.</p><div class="ctl"><button class="main" id="ta">Practise them again now</button></div>`;$('#ta').onclick=()=>trainer(el,items,o);o.end?.();};
- go();
+const mean=x=>part(x,'mean');
+const typed=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(i|to|a|an|the) /,'');
+const right=(x,p,s)=>{ if(p==='mean') return x[1].split(',').includes(typed(s)); const all=p==='fut'?x[3].split(' ')[0].split('/'):[part(x,p)]; return all.some(a=>noIota(a)===noIota(s)); };
+// Which parts are chosen, for showing (mode "show") or testing ("test"). Kept between visits.
+const chosen=(mode,k)=>data.prefs[mode+k]||(mode==='show'?['mean']:['mean']);
+const partPick=(mode,k,say)=>`<div class="parts" data-mode="${mode}" data-kind="${k}"><span>${say}</span><div class="pick" role="group" aria-label="${say}">${PARTS[k].map(([p,n])=>`<button data-p="${p}" aria-pressed="${chosen(mode,k).includes(p)}">${n}</button>`).join('')}</div></div>`;
+function onParts(el,then){ el.addEventListener('click',e=>{const b=e.target.closest('.parts button');if(!b)return;const w=b.closest('.parts'),{mode,kind}=w.dataset,p=b.dataset.p,now=chosen(mode,kind),next=PARTS[kind].map(x=>x[0]).filter(x=>x===p?!now.includes(p):now.includes(x));if(!next.length)return;save('prefs',{[mode+kind]:next});$$('button',w).forEach(x=>x.setAttribute('aria-pressed',next.includes(x.dataset.p)));then();}); }
+function trainer(el,items){
+ const kinds=[...new Set(items.map(kindOf))], ask=x=>chosen('test',kindOf(x)).filter(p=>part(x,p));
+ const intro=()=>{const L=items.filter(x=>ask(x).length), q=L.length;el.innerHTML=`${kinds.map(k=>partPick('test',k,kinds.length>1?(k==='v'?'Verbs, test my':'Nouns, test my'):'Test my')).join('')}<p>${q} word${q===1?'':'s'}, one question each.</p><button class="main" id="tg">Start</button>`;$('#tg').onclick=()=>run(L);};
+ onParts(el,intro);
+ const run=L=>{
+  const fresh=L.filter(x=>!wd(x[0])), q=shuffle(L.filter(x=>wd(x[0]))).map(x=>({x}));
+  for(let i=0;i<fresh.length;){const left=fresh.length-i,n=left<=6?left:5,g=fresh.slice(i,i+n);i+=n;q.push({look:g},...shuffle(g).map(x=>({x})));}
+  const N=L.length; let done=0; const miss=[];
+  const bar=()=>`<div class="track"><i style="width:${done/N*100}%"></i></div>`;
+  const go=()=>{const s=q[0];if(!s)return end();s.look?look(s.look):test(s);};
+  const look=g=>{el.innerHTML=`${bar()}<p class="pts">New words: read these, then you’ll be asked each one once</p><div class="scroll"><table class="vt"><tbody>${g.map(x=>`<tr><th scope="row">${gk(x[0])}</th>${ask(x).map(p=>p==='mean'?`<td><b>${mean(x)}</b></td>`:`<td>${gk(part(x,p))}</td>`).join('')}<td class="hk">${inline(x[2])}</td></tr>`).join('')}</tbody></table></div><button class="main" id="tn">Ready</button>`;$('#tn').onclick=()=>{q.shift();go();};$('#tn').focus({preventScroll:true});};
+  const test=s=>{const x=s.x,P=ask(x),nm=Object.fromEntries(PARTS[kindOf(x)]);
+   el.innerHTML=`${bar()}<p class="pts">${s.again?'Once more':`${done+1} of ${N}`}</p><span class="gk big" lang="grc">${x[0]}</span><form class="tq">${P.map(p=>`<label><span>${nm[p]}</span><input data-p="${p}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${p==='mean'?'':' class="gk" lang="grc"'}><em></em></label>`).join('')}${P.some(p=>p!=='mean')?'<p class="tip">Your keyboard types Greek in the Greek boxes: h is η, w is ω, q is θ, f is φ, x is χ, y is ψ, c is ξ. Leave out accents.</p>':''}<button class="main">Check</button></form><div id="tf" aria-live="polite"></div>`;
+   const I=$$('input',el);I.forEach((i,n)=>{if(i.dataset.p!=='mean')greekBox(i);i.onkeydown=e=>{if(e.key==='Enter'&&I[n+1]){e.preventDefault();I[n+1].focus();}};});I[0].focus({preventScroll:true});
+   $('form',el).onsubmit=e=>{e.preventDefault();let ok=true;for(const i of I){const p=i.dataset.p,r=right(x,p,i.value);if(!r)ok=false;i.className+=r?' right':' wrong';i.disabled=true;i.nextElementSibling.innerHTML=p==='mean'?(r?'':mean(x)):r&&bare(part(x,p))===bare(i.value)?'':gk(part(x,p));}
+    $('form button',el).remove();$('.tip',el)?.remove();
+    $('#tf').innerHTML=`<p><span class="${ok?'good':'miss'}">${ok?'Correct.':'Not quite.'}</span></p>${ok?'':`<p class="hook">${inline(x[2])}</p>`}<div class="ctl"><button class="main" id="tn">Next</button>${ok?'':'<button id="tr">I was right</button>'}</div>`;
+    const next=ok=>{q.shift();if(!s.again){done++;const d=wd(x[0]),b=ok?Math.min(5,(d?.b||0)+1):1;save('words',{[x[0]]:{b,d:today()+GAPS[b]}});if(!ok){miss.push(x);q.splice(Math.min(3,q.length),0,{x,again:true});}}go();};
+    $('#tn').onclick=()=>next(ok);if($('#tr'))$('#tr').onclick=()=>next(true);$('#tn').focus({preventScroll:true});};};
+  const end=()=>{el.innerHTML=`<p style="font-size:21px;font-weight:700">Done. ${N-miss.length} of ${N} first time.</p>${miss.length?`<p>To look at again:</p><ul>${miss.map(x=>`<li>${gk(x[0])}: ${mean(x)}</li>`).join('')}</ul>`:''}<p>They’ll come back tomorrow, then less and less often.</p><button class="main" id="ta">Test something else</button>`;$('#ta').onclick=intro;};
+  go();};
+ intro();
 }

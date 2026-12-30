@@ -411,23 +411,51 @@ const WORDS=`
 ὡς τάχιστα|as quickly as possible|o
 ὥστε|that, so that (result)|o
 `.trim().split('\n').map(l=>{const [g,m,k]=l.split('|');return {g,m,k,h:g.split(/[ ,(]/)[0]};});
-// Vocabulary sets. Item: [Greek as in the list above, form to learn with it, accepted answers for the meaning, how to remember it].
+// Vocabulary sets. Item: [Greek as in the list above, accepted answers for the meaning, how to remember it, extra forms].
+// Extra forms are for verbs: future, aorist, aorist passive ("" if it has none to learn, "/" between two that are both right). Nouns take theirs from the list.
 // Every "comes from" here is a real derivation, because question 9 asks for them.
 const SETS=[
- {id:'verbs1',name:'First verbs, with their aorists',why:'14 verbs you need for both past tenses',topic:'past',items:[
-  ['διώκω','ἐδίωξα','chase,pursue,prosecute','No English word comes from this one. In a law court it means “prosecute”: chasing someone through the courts.'],
-  ['φυλάσσω','ἐφύλαξα','guard','**Prophylactic**: a medicine that guards you against a disease. The noun φύλαξ, guard, is on the list too.'],
-  ['γράφω','ἔγραψα','write,draw','**Autograph**, **biography**, **graph**: all things written or drawn.'],
-  ['πέμπω','ἔπεμψα','send,escort','**Pomp**: it comes from πομπή, a procession, where people are sent along together.'],
-  ['κελεύω','ἐκέλευσα','order,command','No common English word. Learn it with an infinitive after it: ἐκέλευσε διώκειν, he ordered (someone) to chase.'],
-  ['κρύπτω','ἔκρυψα','hide,conceal','**Cryptic**: with a hidden meaning. **Encrypt**: to hide a message in code.'],
-  ['θαυμάζω','ἐθαύμασα','admire,am amazed at,be amazed at,wonder at,am amazed','**Thaumaturge**: a rare word for someone who works wonders.'],
-  ['ἀκούω','ἤκουσα','hear,listen,listen to','**Acoustic**: to do with hearing and sound.'],
-  ['λαμβάνω','ἔλαβον','take,capture,catch','**Syllable**: letters that are “taken together”.'],
-  ['βάλλω','ἔβαλον','throw,hit,pelt,throw at','**Ballistic**: to do with things thrown or fired.'],
-  ['λείπω','ἔλιπον','leave,leave behind','**Eclipse**: the sun “leaves” its place in the sky.'],
-  ['φεύγω','ἔφυγον','run away,flee,escape','Think of a **fugitive**. That word is Latin, a cousin of the Greek, so don’t use it as a derivation in the exam.'],
-  ['μανθάνω','ἔμαθον','learn','**Maths**: at first it just meant “things learnt”. A **polymath** has learnt many things.'],
-  ['εὑρίσκω','ηὗρον','find,discover','**Eureka!** “I have found it!”, as Archimedes is said to have shouted in his bath.']
+ {id:'verbs1',name:'Verbs 1',why:'14 common verbs',kind:'v',items:[
+  ['διώκω','chase,pursue,prosecute','In a law court it means “prosecute”: chasing someone through the courts.','διώξω ἐδίωξα ἐδιώχθην'],
+  ['φυλάσσω','guard','**Prophylactic**: a medicine that guards you against a disease.','φυλάξω ἐφύλαξα ἐφυλάχθην'],
+  ['γράφω','write,draw','**Autograph**, **biography**, **graph**: all things written or drawn.','γράψω ἔγραψα ἐγράφην'],
+  ['πέμπω','send,escort','**Pomp**: from πομπή, a procession, where people are sent along together.','πέμψω ἔπεμψα ἐπέμφθην'],
+  ['κελεύω','order,command','No common English word comes from it.','κελεύσω ἐκέλευσα ἐκελεύσθην'],
+  ['κρύπτω','hide,conceal','**Cryptic**: with a hidden meaning. **Encrypt**: to hide a message in code.','κρύψω ἔκρυψα ἐκρύφθην'],
+  ['θαυμάζω','admire,am amazed at,be amazed at,wonder at,am amazed','**Thaumaturge**: a rare word for someone who works wonders.','θαυμάσομαι/θαυμάσω ἐθαύμασα ἐθαυμάσθην'],
+  ['ἀκούω','hear,listen,listen to','**Acoustic**: to do with hearing and sound.','ἀκούσομαι ἤκουσα ἠκούσθην'],
+  ['λαμβάνω','take,capture,catch','**Syllable**: letters that are “taken together”.','λήψομαι ἔλαβον ἐλήφθην'],
+  ['βάλλω','throw,hit,pelt,throw at','**Ballistic**: to do with things thrown or fired.','βαλῶ ἔβαλον ἐβλήθην'],
+  ['λείπω','leave,leave behind','**Eclipse**: the sun “leaves” its place in the sky.','λείψω ἔλιπον ἐλείφθην'],
+  ['φεύγω','run away,flee,escape','Think of a **fugitive**. That word is Latin, a cousin of the Greek, so don’t use it as a derivation in the exam.','φεύξομαι ἔφυγον -'],
+  ['μανθάνω','learn','**Maths**: at first it just meant “things learnt”.','μαθήσομαι ἔμαθον -'],
+  ['εὑρίσκω','find,discover','**Eureka!** “I have found it!”, as Archimedes is said to have shouted in his bath.','εὑρήσω ηὗρον ηὑρέθην']
+ ]},
+ {id:'nouns1',name:'Nouns 1',why:'20 common nouns',kind:'n',items:[
+  ['δοῦλος','slave','No common English word comes from it.'],
+  ['στρατιώτης','soldier','Starts like στρατηγός, general, and στρατιά, army. στρατ- is always about the army.'],
+  ['στρατηγός','general,commander','**Strategy**: a general’s plan.'],
+  ['πολίτης','citizen','**Politics**: the business of a city and its citizens.'],
+  ['ξένος','stranger,foreigner,guest,host,friend','**Xenophobia**: fear or hatred of foreigners.'],
+  ['ἄγγελος','messenger','**Angel**: a messenger from God.'],
+  ['θεός','god','**Theology**: the study of God. **Atheist**: someone without a god.'],
+  ['ἵππος','horse','**Hippopotamus**: a river horse, from ἵππος and ποταμός.'],
+  ['φωνή','voice','**Telephone**: a voice from far away.'],
+  ['λόγος','word,speech,story,reason,argument,account','**Dialogue**: words between people.'],
+  ['ἐπιστολή','letter','**Epistle**: a formal word for a letter.'],
+  ['πόλεμος','war','**Polemic**: a fierce attack in words.'],
+  ['οἰκία','house','**Economy**: at first, running a household. It comes from οἶκος, a close relative of this word.'],
+  ['ἱερόν','temple','**Hieroglyphs**: sacred carvings, from the adjective ἱερός.'],
+  ['πύλη','gate','**Thermopylae**: the “hot gates”, a pass with hot springs.'],
+  ['θάλασσα','sea','**Thalassic**: a rare word for things to do with the sea.'],
+  ['νῆσος','island','**Polynesia**: “many islands”.'],
+  ['ὕλη','wood,forest','No common English word comes from it.'],
+  ['λίθος','stone','**Monolith**: a single huge stone.'],
+  ['χρυσός','gold','**Chrysanthemum**: “gold flower”.']
  ]}
 ];
+// The forms a word can be asked for. "mean" is the meaning in English.
+const PARTS={v:[['mean','Meaning'],['fut','Future'],['aor','Aorist'],['pas','Aorist passive']],n:[['mean','Meaning'],['gen','Genitive'],['art','Article']]};
+const entry=x=>WORDS.find(w=>w.h===x[0]);
+const kindOf=x=>entry(x).k;
+function part(x,p){ if(p==='mean') return entry(x).m; const k=kindOf(x); if(k==='v'){const f=x[3].split(' ')[{fut:0,aor:1,pas:2}[p]];return f==='-'?'':f.split('/')[0];} const f=entry(x).g.split(', ');return p==='gen'?f[1]:f[2]; }

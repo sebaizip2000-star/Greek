@@ -27,10 +27,10 @@ const verb=g=>VERBS.find(v=>v.g===g);
 const NOUN=(...r)=>[['nom','nominative'],['acc','accusative'],['gen','genitive'],['dat','dative']].map(([k,n],i)=>[k,n,r[i]]);
 const LY=verb('λύω'), LA=verb('λαμβάνω');
 const TABLES=[
- {id:'present',kind:'v',name:'Present',of:'λύω',say:'I set free, I am setting free',cols:[['',LY.present]],note:'No augment. The stem is the one you see in the vocabulary list.'},
+ {id:'present',kind:'v',name:'Present',of:'λύω',say:'I set free, I am setting free',cols:[['',LY.present]],note:'The stem is the one you see in the vocabulary list.'},
  {id:'imperfect',kind:'v',name:'Imperfect',of:'λύω',say:'I was setting free, I used to set free',cols:[['',LY.imperfect]],note:'Augment + present stem. “I” and “they” look the same: ἔλυον.'},
  {id:'weak',kind:'v',name:'Weak aorist',of:'λύω',say:'I set free (past)',cols:[['',LY.aorist]],note:'Augment + σ + endings in α, except ε for “he, she, it”.'},
- {id:'strong',kind:'v',name:'Strong aorist',of:'λαμβάνω',say:'I took',cols:[['',LA.aorist]],note:'Augment + a new, shorter stem + exactly the imperfect endings.'},
+ {id:'strong',kind:'v',name:'Strong aorist',of:'λαμβάνω',say:'I took',cols:[['',LA.aorist]],note:'Augment + a new stem. “I” and “they” look the same: ἔλαβον.'},
  {id:'article',kind:'n',name:'The: ὁ, ἡ, τό',of:'ὁ',cols:[['masculine',['||ὁ','|τ|όν','|τ|οῦ','|τ|ῷ','||οἱ','|τ|ούς','|τ|ῶν','|τ|οῖς']],['feminine',['||ἡ','|τ|ήν','|τ|ῆς','|τ|ῇ','||αἱ','|τ|άς','|τ|ῶν','|τ|αῖς']],['neuter',['|τ|ό','|τ|ό','|τ|οῦ','|τ|ῷ','|τ|ά','|τ|ά','|τ|ῶν','|τ|οῖς']]],note:'Learn this one first. Most noun endings copy it, and in a passage it tells you the case even when you don’t know the noun.'},
  {id:'hippos',kind:'n',name:'ἵππος (masculine -ος)',of:'ἵππος',say:'horse',cols:[['',['|ἵππ|ος','|ἵππ|ον','|ἵππ|ου','|ἵππ|ῳ','|ἵππ|οι','|ἵππ|ους','|ἵππ|ων','|ἵππ|οις']]],note:'A few -ος nouns are feminine, such as ἡ νῆσος and ἡ ὁδός. The endings are the same, but the article is ἡ.'},
  {id:'ergon',kind:'n',name:'ἔργον (neuter -ον)',of:'ἔργον',say:'work, deed',cols:[['',['|ἔργ|ον','|ἔργ|ον','|ἔργ|ου','|ἔργ|ῳ','|ἔργ|α','|ἔργ|α','|ἔργ|ων','|ἔργ|οις']]],note:'Neuter nominative and accusative are always the same, and always end in -α in the plural.'},

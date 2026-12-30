@@ -20,9 +20,10 @@ const english=(v,t,i)=>{const w=WHO[i],be=i===0||i===2?'was':'were';return t==='
 const KEY='<p class="ekey"><span class="au">augment</span><span class="ste">stem</span><span class="en">ending</span></p>';
 const DIAGRAM={
  table:a=>{const t=byId(a);return `<figure class="etf"><figcaption><b>${t.name}</b> ${gk(t.of)}${t.say?`, ${t.say}`:''}</figcaption>${endings(t)}${KEY}</figure>`;},
- english:a=>{const [g,t]=a.split(' '),v=verb(g);return `<details class="eng"><summary>Each form in English</summary><ul>${v[t].map((c,i)=>`<li>${gk(plain(c))} <span>${english(v,t,i)}</span></li>`).join('')}</ul></details>`;},
- compare:a=>`<figure class="etf"><figcaption><b>Side by side</b></figcaption><div class="scroll"><table class="et cmp4"><thead><tr><th rowspan="2">Person</th>${a.split(' ').map(g=>`<th colspan="2">${gk(g)}, ${verb(g).base}</th>`).join('')}</tr><tr>${a.split(' ').map(g=>`<th>Imperfect</th><th>${verb(g).type==='weak'?'Weak':'Strong'} aorist</th>`).join('')}</tr></thead><tbody>${PERSONS.map(([k,n],i)=>`<tr${i===3?' class="pl1"':''}><th scope="row">${['I','you (one)','he, she, it','we','you (plural)','they'][i]}</th>${a.split(' ').map(g=>['imperfect','aorist'].map(t=>`<td class="gk" lang="grc">${parts(verb(g)[t][i])}</td>`).join('')).join('')}</tr>`).join('')}</tbody></table></div>${KEY}</figure>`,
- timeline:()=>`<figure class="tl"><svg viewBox="0 0 640 150" role="img" aria-label="On a line of time ending at now, the imperfect is a long wave and the aorist is a single dot"><g class="tll"><path d="M20 45H600M20 115H600"/><path d="M600 25V135" class="now"/></g><path class="wv" d="M150 45q14 -26 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0"/><circle class="dt" cx="262" cy="115" r="12"/><text x="150" y="18">imperfect: he was chasing</text><text x="150" y="92">aorist: he chased</text><text x="608" y="84">now</text></svg></figure>`
+ build:a=>{const p=a.split('|'),en=p.pop(),k=p.length===4?['front','stem','sign','ending']:['front','stem','ending'];return `<div class="bld" role="img" aria-label="${p.join('')}, ${en}">${p.map((x,i)=>`<span class="${{front:'au',stem:'ste',sign:'sg',ending:'en'}[k[i]]}"><b class="gk" lang="grc">${x}</b><small>${k[i]}</small></span>`).join('')}<em>${gk(p.join(''))} ${en}</em></div>`;},
+ write:a=>`<div class="dr lc" data-write="${a}"></div>`,
+ parts:a=>`<div class="dr lc" data-parts="${a}"></div>`,
+ compare:a=>`<figure class="etf"><div class="scroll"><table class="et cmp4"><thead><tr><th rowspan="2">Person</th>${a.split(' ').map(g=>`<th colspan="2">${gk(g)}, ${verb(g).base}</th>`).join('')}</tr><tr>${a.split(' ').map(g=>`<th>Imperfect</th><th>${verb(g).type==='weak'?'Weak':'Strong'} aorist</th>`).join('')}</tr></thead><tbody>${PERSONS.map(([k,n],i)=>`<tr${i===3?' class="pl1"':''}><th scope="row">${['I','you (one)','he, she, it','we','you (plural)','they'][i]}</th>${a.split(' ').map(g=>['imperfect','aorist'].map(t=>`<td class="gk" lang="grc">${parts(verb(g)[t][i])}</td>`).join('')).join('')}</tr>`).join('')}</tbody></table></div>${KEY}</figure>`
 };
 function blocks(src){
  const L=src.split('\n'); let out='', i=0, list=null;
@@ -45,6 +46,6 @@ function TOPIC(t){
  const cut=(s,re)=>s.trim().split(re).filter(x=>x.trim());
  t.sections=cut(t.learn,/^## /m).map(s=>{const n=s.indexOf('\n'),[id,nav]=s.slice(0,n).split('|').map(x=>x.trim());return {id,nav,html:blocks(s.slice(n+1))};});
  t.rec=cut(t.recap,/^# /m).map(s=>{const [h,...r]=s.trim().split('\n');return [h,r.map(x=>inline(x.replace(/^- /,'')).replace(/\[\[(.+?)\]\]/g,'<button class="k" tabindex="-1">$1</button>'))];});
- t.qs=cut(t.exam,/^# /m).map(s=>{const [title,...L]=s.trim().split('\n'),e={title,intro:'',parts:[]};let p;for(const x of L){if(x.startsWith('(q) '))e.parts.push(p={q:x.slice(4),a:'',m:[],w:''});else if(!p)e.intro+=x;else if(x.startsWith('(a) '))p.a=x.slice(4);else if(x.startsWith('- '))p.m.push(x.slice(2));else if(x.startsWith('> '))p.w=x.slice(2);}return e;});
+ t.qs=cut(t.exam||'',/^# /m).map(s=>{const [title,...L]=s.trim().split('\n'),e={title,intro:'',parts:[]};let p;for(const x of L){if(x.startsWith('(q) '))e.parts.push(p={q:x.slice(4),a:'',m:[],w:''});else if(!p)e.intro+=x;else if(x.startsWith('(a) '))p.a=x.slice(4);else if(x.startsWith('- '))p.m.push(x.slice(2));else if(x.startsWith('> '))p.w=x.slice(2);}return e;});
  TOPICS[t.id]=t;
 }

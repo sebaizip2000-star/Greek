@@ -4,7 +4,7 @@ const COURSE=[
  ['Greek to GCSE 1: chapters 1 and 2','The basics everything else is built on.',[
   ['present','-ω','Present tense',1],['first-nouns','ὁ ἡ','First nouns and “the”',3],['be','εἰμί','I am',1],['neuter','τό','Neuter nouns',3]]],
  ['Greek to GCSE 1: chapters 3 and 4','All the cases, and all the main tenses.',[
-  ['cases','τοῦ','All the cases',3],['prepositions','ἐν','Prepositions',4],['adjectives','-ος','Adjectives and adverbs',6],['commands','-ε','Commands and infinitives',1],['future','-σω','Future tense',1],['past','ἐ-','Imperfect and aorist',1]]],
+  ['cases','τοῦ','All the cases',3],['prepositions','ἐν','Prepositions',4],['adjectives','-ος','Adjectives and adverbs',6],['commands','-ε','Commands and infinitives',1],['future','-σω','Future tense',1],['imperfect','-ον','Imperfect tense',1],['weak','-σα','Weak aorist',1],['strong','-λαβ-','Strong aorist',1],['past','ἐ-','Which past tense?',1]]],
  ['Greek to GCSE 1: chapters 5 and 6','Third declension nouns and participles.',[
   ['third','-ξ','Third declension',3],['who','τίς','Who? and someone',6],['you-me','ἐγώ','I, we and you',6],['participles','-ων','Participles',4],['article-uses','ὁ δέ','More uses of “the”',4],['autos','αὐτός','The uses of αὐτός',6],['all-none','πᾶς','All, none and numbers',6],['time','νυκτός','Time',4]]],
  ['Greek to GCSE 2','Harder verbs, and longer sentences.',[
