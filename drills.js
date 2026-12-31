@@ -134,7 +134,7 @@ const accepts=x=>{const own=x[1]?x[1].split(';').map(s=>s.split(',')):[];return 
 // Several meanings, in any order: which boxes are right?
 const markMeans=(x,got)=>{const A=accepts(x),used=new Set();return got.map(g=>{const t=typed(g),i=A.findIndex((a,k)=>!used.has(k)&&a.includes(t));if(i<0)return false;used.add(i);return true;});};
 const KN={v:'Verbs',n:'Nouns',a:'Adjectives',p:'Pronouns',r:'Prepositions',o:'Small words'};
-const typed=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(i|to|a|an|the) /,'');
+const typed=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(i|to(?! where)|a|an|the) /,'');
 const right=(x,p,s)=>{ if(p==='mean') return accepts(x).some(a=>a.includes(typed(s))); if(p==='case') return part(x,p).split(' ')[0].startsWith(typed(s).slice(0,3)||'?'); const all=x[3]?(x[3].split(' ')[{fut:0,aor:1,pas:2}[p]]||'').split('/'):[part(x,p)]; return all.some(a=>noIota(a)===noIota(s)); };
 // Which parts are chosen, for showing (mode "show") or testing ("test"). Kept between visits.
 const chosen=(mode,k)=>data.prefs[mode+k]||(mode==='show'?['mean']:['mean']);

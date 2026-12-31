@@ -18,7 +18,7 @@ SET('verbs2','Verbs 2','20 everyday verbs','v',`
 γιγνώσκω|get to know,know,realise,understand||**Diagnosis**: getting to know what is wrong.
 διδάσκω|teach;tell||**Didactic**: meant to teach you something.
 εἰμί|am,be|ἔσομαι - -|**Ontology**: the study of being, from the participle ὤν, ὄντος.
-γίγνομαι|become,happen||**Genesis**: how something came to be.
+γίγνομαι|become;happen,occur||**Genesis**: how something came to be.
 πάσχω|suffer,experience||**Sympathy** and **pathetic**, from ἔπαθον: feeling and suffering.
 ἀποθνῄσκω|die;am killed,be killed||From the same family as θάνατος, death.
 ἀποκτείνω|kill||It has no passive of its own: Greek uses ἀποθνῄσκω for “be killed”.
@@ -57,7 +57,7 @@ SET('verbs4','Verbs 4','18 verbs in -ομαι','v',`
 ὑπισχνέομαι|promise||Its aorist, ὑπεσχόμην, is easy to miss in a passage.
 κτάομαι|obtain,get,acquire||No common English word comes from it.
 χράομαι|use;treat||Takes the dative. The same family as χρήσιμος, useful.
-ὀργίζομαι|get angry with,am angry with,get angry,become angry||Takes the dative. From ὀργή, anger.
+ὀργίζομαι|grow angry with,get angry with,am angry with,get angry,become angry||Takes the dative. From ὀργή, anger.
 φαίνομαι|seem,appear||**Phenomenon**: something that appears. **Phantom** is from the same family.
 παύομαι|stop,cease from,cease|παύσομαι ἐπαυσάμην -|To stop **yourself**. The active, παύω, is to stop someone else.
 ἄρχομαι|begin,start|ἄρξομαι ἠρξάμην -|Takes the genitive. The active, ἄρχω, is “rule”.

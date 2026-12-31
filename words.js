@@ -34,7 +34,7 @@ const WORDS=`
 ἄνεμος, ἀνέμου, ὁ|wind|n
 ἄνευ + gen|without|r
 ἀνήρ, ἀνδρός, ὁ|man; husband|n
-ἄνθρωπος, ἀνθρώπου, ὁ|man, human being|n
+ἄνθρωπος, ἀνθρώπου, ὁ|man, person, human being|n
 ἄξιος, ἀξία, ἄξιον + gen|worthy of, deserving|a
 ἀπό + gen|from, away from|r
 ἀποθνῄσκω, ἀποθανοῦμαι, ἀπέθανον|I die; am killed|v
@@ -49,13 +49,13 @@ const WORDS=`
 ἀσπίς, ἀσπίδος, ἡ|shield|n
 ἀσφαλής, ἀσφαλές|safe|a
 αὖθις|again, in turn|o
-αὐτός, αὐτή, αὐτό|self (himself, herself, itself)|p
+αὐτός, αὐτή, αὐτό|self, himself, herself, itself (for emphasis)|p
 ὁ αὐτός, ἡ αὐτή, τὸ αὐτό|the same|p
 αὐτόν, αὐτήν, αὐτό|him, her, it (plural them)|p
 ἀφικνέομαι, ἀφίξομαι, ἀφικόμην|I arrive|v
 βαίνω, βήσομαι, ἔβην|I go|v
-βάλλω, βαλῶ, ἔβαλον, ἐβλήθην|I throw; hit, pelt|v
-βάρβαροι, βαρβάρων, οἱ|foreigners, non-Greeks|n
+βάλλω, βαλῶ, ἔβαλον, ἐβλήθην|I throw, fire at; hit, pelt|v
+βάρβαροι, βαρβάρων, οἱ|foreigners, barbarians, non-Greeks, non-Greek|n
 βασιλεύς, βασιλέως, ὁ|king|n
 βία, βίας, ἡ|force, violence, strength|n
 βίβλος, βίβλου, ἡ|book|n
@@ -72,7 +72,7 @@ const WORDS=`
 γελάω, γελάσομαι, ἐγέλασα|I laugh|v
 γέρων, γέροντος, ὁ|old man|n
 γῆ, γῆς, ἡ|land, earth|n
-γίγνομαι, γενήσομαι, ἐγενόμην|I become, happen|v
+γίγνομαι, γενήσομαι, ἐγενόμην|I become; happen, occur|v
 γιγνώσκω, γνώσομαι, ἔγνων, ἐγνώσθην|I get to know, realise, understand|v
 γλῶσσα, γλώσσης, ἡ|tongue; language|n
 γράφω|I write; draw|v
@@ -101,7 +101,7 @@ const WORDS=`
 διώκω|I chase, pursue; prosecute|v
 δοκεῖ μοι, δόξει, ἔδοξε|it seems good to me, I decide|v
 δοῦλος, δούλου, ὁ|slave|n
-δοῦναι (from δίδωμι)|to give (aorist infinitive)|v
+δοῦναι (from δίδωμι)|to give, to have given (aorist infinitive)|v
 δύο|two|o
 δυστυχής, δυστυχές|unlucky|a
 δῶρον, δώρου, τό|gift, present|n
@@ -127,7 +127,7 @@ const WORDS=`
 ἐκφεύγω|I escape|v
 ἐλεύθερος, ἐλευθέρα, ἐλεύθερον|free|a
 Ἑλλάς, Ἑλλάδος, ἡ|Greece|n
-Ἕλλην, Ἕλληνος, ὁ|a Greek|n
+Ἕλλην, Ἕλληνος, ὁ|a Greek, Greek man|n
 ἐλπίζω, ἐλπιῶ, ἤλπισα|I hope; expect|v
 ἐμός, ἐμή, ἐμόν|my|a
 ἐν + dat|in, among|r
@@ -135,14 +135,14 @@ const WORDS=`
 ἐννέα|nine|o
 ἔνοικος, ἐνοίκου, ὁ|inhabitant|n
 ἕξ|six|o
-ἔξεστι(ν) μοι|I am allowed, it is possible for me|v
+ἔξεστι(ν) μοι|I am allowed, I can, it is permitted, it is possible (for me)|v
 ἐπεί|when; since|o
 ἔπειτα|then, afterwards|o
 ἐπί + acc|against; on, onto, at|r
 ἐπιστολή, ἐπιστολῆς, ἡ|letter|n
 ἕπομαι, ἕψομαι, ἑσπόμην + dat|I follow|v
 ἑπτά|seven|o
-ἔργον, ἔργου, τό|work, deed, task|n
+ἔργον, ἔργου, τό|work, task, deed, action|n
 ἔρχομαι, εἶμι, ἦλθον|I come; go|v
 ἐρωτάω, ἐρωτήσω, ἠρόμην (or ἠρώτησα)|I ask (a question)|v
 ἐσθίω, ἔδομαι, ἔφαγον|I eat|v
@@ -184,22 +184,22 @@ const WORDS=`
 ἱερόν, ἱεροῦ, τό|temple|n
 ἱερός, ἱερά, ἱερόν|sacred, holy|a
 ἵνα + subjunctive or optative|in order that, in order to|o
-ἱππεύς, ἱππέως, ὁ|cavalryman (plural cavalry)|n
+ἱππεύς, ἱππέως, ὁ|cavalryman, cavalry (in the plural)|n
 ἵππος, ἵππου, ὁ|horse|n
 ἰσχυρός, ἰσχυρά, ἰσχυρόν|strong|a
 ἰών, ἰοῦσα, ἰόν (from εἶμι)|going|v
 καθεύδω|I sleep|v
-καθίζω, καθιῶ, ἐκάθισα|I sit down; make to sit|v
-καί|and; also, even|o
+καθίζω, καθιῶ, ἐκάθισα|I sit down; make to sit, make to sit down|v
+καί|and; also, even, too|o
 καίπερ + participle|although|o
-καίω, καύσω, ἔκαυσα, ἐκαύθην|I burn|v
+καίω, καύσω, ἔκαυσα, ἐκαύθην|I burn, set on fire|v
 κακός, κακή, κακόν|bad, wicked; cowardly|a
-καλέω, καλῶ, ἐκάλεσα, ἐκλήθην|I call|v
-καλός, καλή, καλόν|beautiful, fine|a
+καλέω, καλῶ, ἐκάλεσα, ἐκλήθην|I call, summon|v
+καλός, καλή, καλόν|beautiful, handsome, fine|a
 κατά + acc|down, along; by; according to|r
 κατὰ γῆν|by land|o
 κατὰ θάλασσαν|by sea|o
-κατά + gen|down from|r
+κατά + gen|down from, down|r
 κελεύω|I order|v
 κεφαλή, κεφαλῆς, ἡ|head|n
 κίνδυνος, κινδύνου, ὁ|danger|n
@@ -209,8 +209,8 @@ const WORDS=`
 κρύπτω|I hide (something)|v
 κρύπτομαι|I hide (myself)|v
 κτάομαι, κτήσομαι, ἐκτησάμην|I obtain, get|v
-κωλύω + infin|I prevent, stop (someone doing)|v
-λάθρᾳ|secretly|o
+κωλύω + infin|I prevent, hinder, stop (someone doing)|v
+λάθρᾳ|secretly, in secret|o
 Λακεδαιμόνιοι, Λακεδαιμονίων, οἱ|the Spartans|n
 λαμβάνω, λήψομαι, ἔλαβον, ἐλήφθην|I take, capture|v
 λέγω, ἐρῶ, εἶπον, ἐρρήθην|I say, speak, tell|v
@@ -218,17 +218,17 @@ const WORDS=`
 λίθος, λίθου, ὁ|stone|n
 λιμήν, λιμένος, ὁ|harbour|n
 λόγος, λόγου, ὁ|word, speech; story, account; reason, argument|n
-λύω|I set free, untie|v
+λύω|I set free, untie, loose|v
 μάλιστα|most, very much, especially|o
 μᾶλλον|more, rather|o
 μανθάνω, μαθήσομαι, ἔμαθον|I learn; understand|v
-μάχη, μάχης, ἡ|battle|n
+μάχη, μάχης, ἡ|battle, fight|n
 μάχομαι, μαχοῦμαι, ἐμαχεσάμην|I fight|v
 μέγας, μεγάλη, μέγα|big, great|a
-μέλλω, μελλήσω, ἐμέλλησα + fut infin|I intend, am about to; hesitate|v
+μέλλω, μελλήσω, ἐμέλλησα + fut infin|I intend, am going to, am about to; hesitate|v
 μέν … δέ|on the one hand … on the other|o
 μέντοι|however|o
-μένω, μενῶ, ἔμεινα|I stay; wait for|v
+μένω, μενῶ, ἔμεινα|I stay, remain; wait, wait for|v
 μετά + acc|after|r
 μετά + gen|with|r
 μή|not|o
@@ -242,16 +242,16 @@ const WORDS=`
 μόνον|only|o
 μῦθος, μύθου, ὁ|story|n
 μῶρος, μώρα, μῶρον|foolish, stupid|a
-ναῦς, νεώς, ἡ|ship|n
+ναῦς, νεώς, ἡ|ship, warship|n
 ναύτης, ναύτου, ὁ|sailor|n
 ναυτικόν, ναυτικοῦ, τό|fleet|n
 νεανίας, νεανίου, ὁ|young man|n
 νεκρός, νεκροῦ, ὁ|corpse|n
-νέος, νέα, νέον|young; new|a
+νέος, νέα, νέον|young; new, recent|a
 νῆσος, νήσου, ἡ|island|n
 νικάω|I win, conquer|v
 νίκη, νίκης, ἡ|victory|n
-νομίζω, νομιῶ, ἐνόμισα|I think, believe|v
+νομίζω, νομιῶ, ἐνόμισα|I think, consider, believe|v
 νόμος, νόμου, ὁ|law; custom|n
 νόσος, νόσου, ἡ|illness, disease|n
 νῦν|now|o
@@ -260,19 +260,19 @@ const WORDS=`
 ξίφος, ξίφους, τό|sword|n
 ὁ, ἡ, τό|the|p
 ὅδε, ἥδε, τόδε|this (plural these)|p
-ὁδός, ὁδοῦ, ἡ|road, way; journey|n
+ὁδός, ὁδοῦ, ἡ|road, path, way; journey|n
 οἶδα|I know|v
-οἰκέω|I live (in), inhabit|v
-οἰκία, οἰκίας, ἡ|house|n
+οἰκέω|I live (in), inhabit, dwell|v
+οἰκία, οἰκίας, ἡ|house, home|n
 οἶνος, οἴνου, ὁ|wine|n
 οἷός τ’ εἰμί|I am able, I can|v
 ὀκτώ|eight|o
 ὀλίγος, ὀλίγη, ὀλίγον|little, a small amount of|a
 ὀλίγοι, ὀλίγαι, ὀλίγα|few|a
 ὄνομα, ὀνόματος, τό|name|n
-ὅπλα, ὅπλων, τά|weapons, armour|n
+ὅπλα, ὅπλων, τά|weapons, arms, armour|n
 ὁράω, ὄψομαι, εἶδον, ὤφθην|I see|v
-ὀργίζομαι, ὀργιοῦμαι, ὠργίσθην + dat|I get angry with|v
+ὀργίζομαι, ὀργιοῦμαι, ὠργίσθην + dat|I get angry, grow angry (with)|v
 ὄρος, ὄρους, τό|mountain, hill|n
 ὅς, ἥ, ὅ|who, which|p
 ὅτι|that|o
@@ -285,11 +285,11 @@ const WORDS=`
 οὗτος, αὕτη, τοῦτο|this (plural these)|p
 οὕτω, οὕτως|so, in this way|o
 παῖς, παιδός, ὁ/ἡ|child, boy, girl; son, daughter|n
-πάλαι|long ago|o
+πάλαι|long ago, in the past, formerly|o
 παρά + acc|along; contrary to; to|r
 παρά + gen|from (a person)|r
 παρασκευάζω|I prepare|v
-παρέχω|I provide; cause|v
+παρέχω|I provide, produce; cause|v
 πᾶς, πᾶσα, πᾶν|all, every|a
 πάσχω, πείσομαι, ἔπαθον|I suffer, experience|v
 πατήρ, πατρός, ὁ|father|n
@@ -301,7 +301,7 @@ const WORDS=`
 πέμπτος, πέμπτη, πέμπτον|fifth|a
 πέμπω|I send, escort|v
 πέντε|five|o
-περί + acc|around|r
+περί + acc|around, round|r
 περί + gen|about, concerning|r
 πίνω, πιοῦμαι, ἔπιον|I drink|v
 πίπτω, πεσοῦμαι, ἔπεσον|I fall|v
@@ -309,7 +309,7 @@ const WORDS=`
 πιστός, πιστή, πιστόν|faithful, reliable|a
 πλέω, πλεύσομαι, ἔπλευσα|I sail|v
 πλήν + gen|except|r
-πλοῖον, πλοίου, τό|boat|n
+πλοῖον, πλοίου, τό|boat, cargo ship|n
 πλούσιος, πλουσία, πλούσιον|rich|a
 ποιέω|I do, make|v
 ποῖος, ποία, ποῖον|what sort of?|a
@@ -326,18 +326,18 @@ const WORDS=`
 ποταμός, ποταμοῦ, ὁ|river|n
 πότε|when?|o
 ποῦ|where?|o
-ποῖ|where to?|o
-πόθεν|where from?|o
+ποῖ|where to?, to where?|o
+πόθεν|where from?, from where?|o
 πούς, ποδός, ὁ|foot|n
 πράσσω, πράξω, ἔπραξα, ἐπράχθην|I do, manage; fare|v
 πρό + gen|before, in front of|r
 πρός + acc|to, towards; against|r
 προσβάλλω + dat|I attack|v
-πρότερον|before, previously|o
+πρότερον|before, formerly, previously|o
 πρῶτος, πρώτη, πρῶτον|first|a
 πρῶτον|at first|o
 πύλη, πύλης, ἡ|gate|n
-πυνθάνομαι, πεύσομαι, ἐπυθόμην|I find out; ask|v
+πυνθάνομαι, πεύσομαι, ἐπυθόμην|I find out, learn, ascertain; ask|v
 πῦρ, πυρός, τό|fire|n
 πῶς|how?|o
 ῥᾴδιος, ῥᾳδία, ῥᾴδιον|easy|a
@@ -349,15 +349,15 @@ const WORDS=`
 στρατιώτης, στρατιώτου, ὁ|soldier|n
 σύ, σοῦ|you (singular)|p
 σός, σή, σόν|your (of one person)|a
-συλλέγω, συλλέξω, συνέλεξα|I collect, gather|v
+συλλέγω, συλλέξω, συνέλεξα|I collect, gather, assemble|v
 σύμμαχοι, συμμάχων, οἱ|allies|n
 συμφορά, συμφορᾶς, ἡ|misfortune, disaster; event|n
-σῴζω, σώσω, ἔσωσα, ἐσώθην|I save, keep|v
+σῴζω, σώσω, ἔσωσα, ἐσώθην|I save, keep; get away safely (in the passive)|v
 σῶμα, σώματος, τό|body|n
 ταχύς, ταχεῖα, ταχύ|quick, fast|a
 … τε … καί|both … and|o
 τεῖχος, τείχους, τό|(city) wall|n
-τέλος|at last, in the end|o
+τέλος|at last, finally, in the end; end|o
 τέσσαρες, τέσσαρα|four|a
 τέταρτος, τετάρτη, τέταρτον|fourth|a
 τιμάω|I honour, respect|v
@@ -385,12 +385,12 @@ const WORDS=`
 ὕστερον|later|o
 ὑψηλός, ὑψηλή, ὑψηλόν|high|a
 φαίνομαι, φανοῦμαι, ἐφάνην|I seem, appear|v
-φέρω, οἴσω, ἤνεγκα, ἠνέχθην|I carry; endure|v
+φέρω, οἴσω, ἤνεγκα, ἠνέχθην|I carry; bear, endure|v
 φεύγω, φεύξομαι, ἔφυγον|I flee, run away; am accused; am banished|v
 φημί, φήσω, ἔφην|I say|v
 φιλέω|I love, like; am accustomed|v
-φίλη, φίλης, ἡ|friend (female)|n
-φίλος, φίλου, ὁ|friend (male)|n
+φίλη, φίλης, ἡ|friend, female friend|n
+φίλος, φίλου, ὁ|friend, male friend|n
 φοβέομαι, φοβήσομαι, ἐφοβήθην|I am afraid, fear|v
 φόβος, φόβου, ὁ|fear|n
 φονεύω|I murder, kill|v
@@ -400,7 +400,7 @@ const WORDS=`
 χαλεπός, χαλεπή, χαλεπόν|difficult; dangerous; harsh|a
 χειμών, χειμῶνος, ὁ|storm; winter|n
 χείρ, χειρός, ἡ|hand|n
-χράομαι, χρήσομαι, ἐχρησάμην + dat|I use, treat|v
+χράομαι, χρήσομαι, ἐχρησάμην + dat|I use; treat|v
 χρή + acc + infin|it is necessary, (I) must|v
 χρήματα, χρημάτων, τά|money, goods, property|n
 χρήσιμος, χρησίμη, χρήσιμον|useful|a
@@ -410,7 +410,7 @@ const WORDS=`
 ὦ|O … (speaking to someone)|o
 ὡς|when, as; because|o
 ὡς τάχιστα|as quickly as possible|o
-ὥστε|that, so that (result)|o
+ὥστε|that, so that, with the result that|o
 `.trim().split('\n').map(l=>{const [g,m,k]=l.split('|');return {g,m,k,h:g.split(/[ ,(]/)[0]};});
 // Vocabulary sets. Item: [Greek as in the list above, accepted answers for the meaning, how to remember it, extra forms].
 // Extra forms are for verbs: future, aorist, aorist passive ("" if it has none to learn, "/" between two that are both right). Nouns take theirs from the list.
