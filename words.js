@@ -89,14 +89,14 @@ const WORDS=`
 δέχομαι, δέξομαι, ἐδεξάμην|I receive, welcome|v
 δή|indeed|o
 δῆμος, δήμου, ὁ|people, community|n
-διά + acc|because of|r
+διά + acc|because of, on account of|r
 διὰ τί;|why?|o
 διά + gen|through|r
 δι’ ὀλίγου|soon|o
 διαφθείρω, διαφθερῶ, διέφθειρα, διεφθάρην|I destroy; corrupt|v
 δίδωμι, δώσω, ἔδωκα|I give|v
 δίκαιος, δικαία, δίκαιον|just, fair, upright|a
-διδάσκω, διδάξω, ἐδίδαξα, ἐδιδάχθην|I teach|v
+διδάσκω, διδάξω, ἐδίδαξα, ἐδιδάχθην|I teach; tell|v
 διότι|because|o
 διώκω|I chase, pursue; prosecute|v
 δοκεῖ μοι, δόξει, ἔδοξε|it seems good to me, I decide|v
@@ -131,14 +131,14 @@ const WORDS=`
 ἐλπίζω, ἐλπιῶ, ἤλπισα|I hope; expect|v
 ἐμός, ἐμή, ἐμόν|my|a
 ἐν + dat|in, among|r
-ἐνθάδε|here|o
+ἐνθάδε|here; there|o
 ἐννέα|nine|o
 ἔνοικος, ἐνοίκου, ὁ|inhabitant|n
 ἕξ|six|o
 ἔξεστι(ν) μοι|I am allowed, it is possible for me|v
 ἐπεί|when; since|o
 ἔπειτα|then, afterwards|o
-ἐπί + acc|against; onto, at|r
+ἐπί + acc|against; on, onto, at|r
 ἐπιστολή, ἐπιστολῆς, ἡ|letter|n
 ἕπομαι, ἕψομαι, ἑσπόμην + dat|I follow|v
 ἑπτά|seven|o
@@ -196,7 +196,7 @@ const WORDS=`
 κακός, κακή, κακόν|bad, wicked; cowardly|a
 καλέω, καλῶ, ἐκάλεσα, ἐκλήθην|I call|v
 καλός, καλή, καλόν|beautiful, fine|a
-κατά + acc|down, along; according to|r
+κατά + acc|down, along; by; according to|r
 κατὰ γῆν|by land|o
 κατὰ θάλασσαν|by sea|o
 κατά + gen|down from|r
@@ -205,7 +205,7 @@ const WORDS=`
 κίνδυνος, κινδύνου, ὁ|danger|n
 κλέπτω, κλέψω, ἔκλεψα, ἐκλάπην|I steal|v
 κολάζω|I punish|v
-κόπτω, κόψω, ἔκοψα|I cut; knock|v
+κόπτω, κόψω, ἔκοψα|I cut, cut down|v
 κρύπτω|I hide (something)|v
 κρύπτομαι|I hide (myself)|v
 κτάομαι, κτήσομαι, ἐκτησάμην|I obtain, get|v
@@ -217,11 +217,11 @@ const WORDS=`
 λείπω, λείψω, ἔλιπον, ἐλείφθην|I leave, leave behind|v
 λίθος, λίθου, ὁ|stone|n
 λιμήν, λιμένος, ὁ|harbour|n
-λόγος, λόγου, ὁ|word, speech; story; reason|n
+λόγος, λόγου, ὁ|word, speech; story, account; reason, argument|n
 λύω|I set free, untie|v
-μάλιστα|especially, very much|o
+μάλιστα|most, very much, especially|o
 μᾶλλον|more, rather|o
-μανθάνω, μαθήσομαι, ἔμαθον|I learn|v
+μανθάνω, μαθήσομαι, ἔμαθον|I learn; understand|v
 μάχη, μάχης, ἡ|battle|n
 μάχομαι, μαχοῦμαι, ἐμαχεσάμην|I fight|v
 μέγας, μεγάλη, μέγα|big, great|a
@@ -232,7 +232,7 @@ const WORDS=`
 μετά + acc|after|r
 μετά + gen|with|r
 μή|not|o
-μηδείς, μηδεμία, μηδέν|no one, nothing|p
+μηδείς, μηδεμία, μηδέν|no one, nothing; no (with a noun)|p
 μηδέποτε|never|o
 μήτε … μήτε|neither … nor|o
 μήτηρ, μητρός, ἡ|mother|n
@@ -256,7 +256,7 @@ const WORDS=`
 νόσος, νόσου, ἡ|illness, disease|n
 νῦν|now|o
 νύξ, νυκτός, ἡ|night|n
-ξένος, ξένου, ὁ|stranger, foreigner; guest, host|n
+ξένος, ξένου, ὁ|stranger, foreigner; guest, host, friend|n
 ξίφος, ξίφους, τό|sword|n
 ὁ, ἡ, τό|the|p
 ὅδε, ἥδε, τόδε|this (plural these)|p
@@ -271,35 +271,35 @@ const WORDS=`
 ὀλίγοι, ὀλίγαι, ὀλίγα|few|a
 ὄνομα, ὀνόματος, τό|name|n
 ὅπλα, ὅπλων, τά|weapons, armour|n
-ὁράω, ὄψομαι, εἶδον|I see|v
+ὁράω, ὄψομαι, εἶδον, ὤφθην|I see|v
 ὀργίζομαι, ὀργιοῦμαι, ὠργίσθην + dat|I get angry with|v
-ὄρος, ὄρους, τό|mountain|n
+ὄρος, ὄρους, τό|mountain, hill|n
 ὅς, ἥ, ὅ|who, which|p
 ὅτι|that|o
 οὐ, οὐκ, οὐχ|not|o
-οὐδείς, οὐδεμία, οὐδέν|no one, nothing|p
+οὐδείς, οὐδεμία, οὐδέν|no one, nothing; no (with a noun)|p
 οὐδέποτε|never|o
 οὔτε … οὔτε|neither … nor|o
 οὖν|therefore, and so|o
 οὐρανός, οὐρανοῦ, ὁ|sky, heaven|n
 οὗτος, αὕτη, τοῦτο|this (plural these)|p
 οὕτω, οὕτως|so, in this way|o
-παῖς, παιδός, ὁ/ἡ|child, boy, girl|n
+παῖς, παιδός, ὁ/ἡ|child, boy, girl; son, daughter|n
 πάλαι|long ago|o
 παρά + acc|along; contrary to; to|r
 παρά + gen|from (a person)|r
 παρασκευάζω|I prepare|v
 παρέχω|I provide; cause|v
 πᾶς, πᾶσα, πᾶν|all, every|a
-πάσχω, πείσομαι, ἔπαθον|I suffer|v
+πάσχω, πείσομαι, ἔπαθον|I suffer, experience|v
 πατήρ, πατρός, ὁ|father|n
 παύω|I stop (something)|v
 παύομαι|I stop, cease from|v
 πείθω|I persuade|v
-πείθομαι, πείσομαι + dat|I obey|v
+πείθομαι, πείσομαι, ἐπιθόμην + dat|I obey|v
 πειράομαι, πειράσομαι, ἐπειρασάμην|I try|v
 πέμπτος, πέμπτη, πέμπτον|fifth|a
-πέμπω|I send|v
+πέμπω|I send, escort|v
 πέντε|five|o
 περί + acc|around|r
 περί + gen|about, concerning|r
@@ -329,7 +329,7 @@ const WORDS=`
 ποῖ|where to?|o
 πόθεν|where from?|o
 πούς, ποδός, ὁ|foot|n
-πράσσω, πράξω, ἔπραξα|I do; fare|v
+πράσσω, πράξω, ἔπραξα, ἐπράχθην|I do, manage; fare|v
 πρό + gen|before, in front of|r
 πρός + acc|to, towards; against|r
 προσβάλλω + dat|I attack|v
@@ -342,7 +342,7 @@ const WORDS=`
 πῶς|how?|o
 ῥᾴδιος, ῥᾳδία, ῥᾴδιον|easy|a
 σιγή, σιγῆς, ἡ|silence|n
-σῖτος, σίτου, ὁ|food, corn|n
+σῖτος, σίτου, ὁ|food, corn, bread|n
 σοφός, σοφή, σοφόν|wise, clever|a
 στρατηγός, στρατηγοῦ, ὁ|general, commander|n
 στρατιά, στρατιᾶς, ἡ|army|n
@@ -351,8 +351,8 @@ const WORDS=`
 σός, σή, σόν|your (of one person)|a
 συλλέγω, συλλέξω, συνέλεξα|I collect, gather|v
 σύμμαχοι, συμμάχων, οἱ|allies|n
-συμφορά, συμφορᾶς, ἡ|misfortune, disaster|n
-σῴζω, σώσω, ἔσωσα, ἐσώθην|I save|v
+συμφορά, συμφορᾶς, ἡ|misfortune, disaster; event|n
+σῴζω, σώσω, ἔσωσα, ἐσώθην|I save, keep|v
 σῶμα, σώματος, τό|body|n
 ταχύς, ταχεῖα, ταχύ|quick, fast|a
 … τε … καί|both … and|o
@@ -386,9 +386,9 @@ const WORDS=`
 ὑψηλός, ὑψηλή, ὑψηλόν|high|a
 φαίνομαι, φανοῦμαι, ἐφάνην|I seem, appear|v
 φέρω, οἴσω, ἤνεγκα, ἠνέχθην|I carry; endure|v
-φεύγω, φεύξομαι, ἔφυγον|I flee, run away|v
+φεύγω, φεύξομαι, ἔφυγον|I flee, run away; am accused; am banished|v
 φημί, φήσω, ἔφην|I say|v
-φιλέω|I love, like|v
+φιλέω|I love, like; am accustomed|v
 φίλη, φίλης, ἡ|friend (female)|n
 φίλος, φίλου, ὁ|friend (male)|n
 φοβέομαι, φοβήσομαι, ἐφοβήθην|I am afraid, fear|v
@@ -397,12 +397,12 @@ const WORDS=`
 φύλαξ, φύλακος, ὁ|guard|n
 φυλάσσω|I guard|v
 φωνή, φωνῆς, ἡ|voice|n
-χαλεπός, χαλεπή, χαλεπόν|difficult; harsh|a
+χαλεπός, χαλεπή, χαλεπόν|difficult; dangerous; harsh|a
 χειμών, χειμῶνος, ὁ|storm; winter|n
 χείρ, χειρός, ἡ|hand|n
 χράομαι, χρήσομαι, ἐχρησάμην + dat|I use, treat|v
 χρή + acc + infin|it is necessary, (I) must|v
-χρήματα, χρημάτων, τά|money, goods|n
+χρήματα, χρημάτων, τά|money, goods, property|n
 χρήσιμος, χρησίμη, χρήσιμον|useful|a
 χρόνος, χρόνου, ὁ|time|n
 χρυσός, χρυσοῦ, ὁ|gold|n
@@ -417,7 +417,7 @@ const WORDS=`
 // Every "comes from" here is a real derivation, because question 9 asks for them.
 const SETS=[
  {id:'verbs1',name:'Verbs 1',why:'14 common verbs',kind:'v',items:[
-  ['διώκω','chase,pursue;prosecute','In a law court it means “prosecute”: chasing someone through the courts.','διώξω ἐδίωξα ἐδιώχθην'],
+  ['διώκω','chase,pursue;prosecute','In a law court it means “prosecute”: chasing someone through the courts.','διώξω/διώξομαι ἐδίωξα ἐδιώχθην'],
   ['φυλάσσω','guard','**Prophylactic**: a medicine that guards you against a disease.','φυλάξω ἐφύλαξα ἐφυλάχθην'],
   ['γράφω','write;draw','**Autograph**, **biography**, **graph**: all things written or drawn.','γράψω ἔγραψα ἐγράφην'],
   ['πέμπω','send,escort','**Pomp**: from πομπή, a procession, where people are sent along together.','πέμψω ἔπεμψα ἐπέμφθην'],
@@ -428,8 +428,8 @@ const SETS=[
   ['λαμβάνω','take,capture,catch','**Syllable**: letters that are “taken together”.','λήψομαι ἔλαβον ἐλήφθην'],
   ['βάλλω','throw,throw at;hit,pelt','**Ballistic**: to do with things thrown or fired.','βαλῶ ἔβαλον ἐβλήθην'],
   ['λείπω','leave,leave behind','**Eclipse**: the sun “leaves” its place in the sky.','λείψω ἔλιπον ἐλείφθην'],
-  ['φεύγω','run away,flee,escape','Think of a **fugitive**. That word is Latin, a cousin of the Greek, so don’t use it as a derivation in the exam.','φεύξομαι ἔφυγον -'],
-  ['μανθάνω','learn','**Maths**: at first it just meant “things learnt”.','μαθήσομαι ἔμαθον -'],
+  ['φεύγω','run away,flee,escape;am accused,be accused,am prosecuted;am banished,be banished,am exiled','Think of a **fugitive**. That word is Latin, a cousin of the Greek, so don’t use it as a derivation in the exam.','φεύξομαι ἔφυγον -'],
+  ['μανθάνω','learn;understand','**Maths**: at first it just meant “things learnt”.','μαθήσομαι ἔμαθον -'],
   ['εὑρίσκω','find,discover','**Eureka!** “I have found it!”, as Archimedes is said to have shouted in his bath.','εὑρήσω ηὗρον ηὑρέθην']
  ]},
  {id:'nouns1',name:'Nouns 1',why:'20 common nouns',kind:'n',items:[

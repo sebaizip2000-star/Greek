@@ -13,19 +13,19 @@ SET('verbs2','Verbs 2','20 everyday verbs','v',`
 τρέχω|run||The aorist ἔδραμον gives **hippodrome**: a running track for horses.
 μένω|stay,remain;wait for,wait||Its future, μενῶ, differs from the present only in the circumflex.
 πίπτω|fall||**Symptom**: something that “falls” at the same time as an illness.
-πίνω|drink||**Symposium**: at first, a drinking party.
+πίνω|drink|πιοῦμαι/πίομαι ἔπιον -|**Symposium**: at first, a drinking party.
 ἐσθίω|eat||The aorist ἔφαγον gives **sarcophagus**: “flesh eater”.
 γιγνώσκω|get to know,know,realise,understand||**Diagnosis**: getting to know what is wrong.
-διδάσκω|teach||**Didactic**: meant to teach you something.
+διδάσκω|teach;tell||**Didactic**: meant to teach you something.
 εἰμί|am,be|ἔσομαι - -|**Ontology**: the study of being, from the participle ὤν, ὄντος.
 γίγνομαι|become,happen||**Genesis**: how something came to be.
-πάσχω|suffer||**Sympathy** and **pathetic**, from ἔπαθον: feeling and suffering.
+πάσχω|suffer,experience||**Sympathy** and **pathetic**, from ἔπαθον: feeling and suffering.
 ἀποθνῄσκω|die;am killed,be killed||From the same family as θάνατος, death.
 ἀποκτείνω|kill||It has no passive of its own: Greek uses ἀποθνῄσκω for “be killed”.
 `.replace('works. | ','works.').replace(/\|\|\*\*Analysis/,'|λύσω ἔλυσα ἐλύθην|**Analysis').replace('**Dialect** and **lecture**’s cousins: words about speaking.','**Dialect**: the way people of one place speak.'));
 SET('verbs3','Verbs 3','18 verbs in -έω and -άω','v',`
 ποιέω|do,make|ποιήσω ἐποίησα ἐποιήθην|**Poet**: a maker of verses.
-φιλέω|love,like|φιλήσω ἐφίλησα ἐφιλήθην|**Philosophy**: love of wisdom.
+φιλέω|love,like;am accustomed,be accustomed,am used to|φιλήσω ἐφίλησα ἐφιλήθην|**Philosophy**: love of wisdom.
 μισέω|hate|μισήσω ἐμίσησα ἐμισήθην|**Misanthrope**: someone who hates people.
 ζητέω|look for,seek,search for|ζητήσω ἐζήτησα ἐζητήθην|No common English word comes from it.
 οἰκέω|live,live in,inhabit,dwell|οἰκήσω ᾤκησα ᾠκήθην|From the same family as οἰκία, house. **Ecumenical**: of the whole inhabited world.
@@ -47,7 +47,7 @@ SET('verbs4','Verbs 4','18 verbs in -ομαι','v',`
 βούλομαι|want,wish||The same family as βουλή, a plan.
 δέχομαι|receive,welcome,accept||**Synecdoche**, a figure of speech, has it at the end.
 μάχομαι|fight||The same family as μάχη, battle.
-πείθομαι|obey|πείσομαι - -|Takes the dative. The active, πείθω, is “persuade”.
+πείθομαι|obey|πείσομαι ἐπιθόμην -|Takes the dative. The active, πείθω, is “persuade”.
 πορεύομαι|march,travel,go||**Emporium**: a trading place, from πόρος, a way through.
 ἕπομαι|follow||Takes the dative. Its imperfect is εἱπόμην.
 ἀφικνέομαι|arrive,reach||Look for ἀφικ- in the aorist ἀφικόμην.
@@ -73,7 +73,7 @@ SET('verbs5','Verbs 5','19 verbs about doing things to people','v',`
 βλάπτω|harm,damage,hurt|βλάψω ἔβλαψα ἐβλάβην/ἐβλάφθην|**Blasphemy** may come from it: harmful speech.
 κολάζω|punish|κολάσω ἐκόλασα ἐκολάσθην|No common English word comes from it.
 φονεύω|murder,kill|φονεύσω ἐφόνευσα ἐφονεύθην|Don’t mix it up with φωνή, voice.
-σῴζω|save,rescue||**Creosote**: a “flesh saver”, once used to preserve meat.
+σῴζω|save,rescue,keep||**Creosote**: a “flesh saver”, once used to preserve meat.
 κλέπτω|steal||**Kleptomaniac**: someone who can’t stop stealing.
 ἄρχω|rule,rule over|ἄρξω ἦρξα ἤρχθην|Takes the genitive. **Monarch**: one person who rules alone.
 διαφθείρω|destroy;corrupt||Socrates was accused of **corrupting** the young.
@@ -85,11 +85,11 @@ SET('verbs5','Verbs 5','19 verbs about doing things to people','v',`
 καίω|burn||**Caustic**: something that burns.
 `);
 SET('verbs6','Verbs 6','20 more verbs','v',`
-πράσσω|do;fare,get on||**Practice** and **practical**: to do with doing.
+πράσσω|do,manage;fare,get on||**Practice** and **practical**: to do with doing.
 πλέω|sail||From the same family as πλοῖον, boat.
 καθεύδω|sleep,am asleep|καθευδήσω - -|Don’t mix it up with καθίζω, I sit.
 καθίζω|sit down,sit;make to sit||Don’t mix it up with καθεύδω, I sleep.
-κόπτω|cut;knock||**Comma**: a piece “cut off”.
+κόπτω|cut,cut down||**Comma**: a piece “cut off”.
 νομίζω|think,believe,consider||The same family as νόμος, custom.
 ἐθέλω|am willing,wish,be willing,want||No common English word comes from it.
 μέλλω|intend,am about to,am going to;hesitate,delay||Followed by a future infinitive.
@@ -121,7 +121,7 @@ SET('nouns2','Nouns 2','20 words for people','n',`
 ἄνθρωπος|man,human being,human,person||**Anthropology**: the study of human beings.
 ἀνήρ|man;husband||**Androgynous**: both male and female, ἀνήρ + γυνή.
 γυνή|woman;wife||**Gynaecologist**: a doctor for women.
-παῖς|child,boy,girl,son,daughter||**Paediatrician**: a children’s doctor.
+παῖς|child,boy,girl;son,daughter||**Paediatrician**: a children’s doctor.
 πατήρ|father||**Patriarch**: a father who rules.
 μήτηρ|mother||**Metropolis**: a “mother city”.
 υἱός|son||No common English word comes from it.
@@ -165,7 +165,7 @@ SET('nouns4','Nouns 4','20 words for the world around us','n',`
 γῆ|land,earth||**Geography**: writing about the earth.
 χώρα|country,land||Don’t mix it up with χείρ, hand.
 οὐρανός|sky,heaven||**Uranus**: the planet named after the sky god.
-ὄρος|mountain||**Orogeny**: how mountains are made.
+ὄρος|mountain,hill||**Orogeny**: how mountains are made.
 ποταμός|river||**Hippopotamus**: a river horse. **Mesopotamia**: “between the rivers”.
 ὕδωρ|water||**Hydrant**, **hydroelectric**.
 πῦρ|fire||**Pyromaniac**, **pyre**.
@@ -197,10 +197,10 @@ SET('nouns5','Nouns 5','20 words for home, body and life','n',`
 νεκρός|corpse,dead body||**Necropolis**: a city of the dead.
 θύρα|door||**Thyroid**: a gland named after a door-shaped shield.
 δεῖπνον|dinner,meal||No common English word comes from it.
-σῖτος|food,corn,grain||**Parasite**: someone who eats beside you, at your cost.
+σῖτος|food,corn,grain,bread||**Parasite**: someone who eats beside you, at your cost.
 οἶνος|wine||**Oenology**: the study of wine.
 δῶρον|gift,present||**Dorothy** and **Theodore**: “gift of God”.
-χρήματα|money,goods||From the same family as χράομαι, use.
+χρήματα|money,goods,property||From the same family as χράομαι, use.
 ἆθλον|prize,reward||**Athlete**: someone who competes for a prize.
 βίβλος|book||**Bible**, **bibliography**.
 μῦθος|story||**Myth**, **mythology**.
@@ -214,7 +214,7 @@ SET('nouns6','Nouns 6','23 words for ideas, places and events','n',`
 βία|force,violence,strength||Don’t mix it up with βίος, life.
 κίνδυνος|danger||No common English word comes from it.
 φόβος|fear||**Phobia**, **claustrophobia**.
-συμφορά|misfortune,disaster||From συμφέρω: things that “come together” badly.
+συμφορά|misfortune,disaster;event||From συμφέρω: things that “come together” badly.
 εἰρήνη|peace||**Irene**: a name meaning peace.
 σιγή|silence||No common English word comes from it.
 βοή|shout||The same family as βοάω.
@@ -258,7 +258,7 @@ SET('adj2','Adjectives 2','19 words that describe things','a',`
 μέγας|big,great,large||**Megaphone**, **megalith**.
 μικρός|small,little||**Microscope**.
 δεινός|terrible;strange;clever||**Dinosaur**: a terrible lizard.
-χαλεπός|difficult;harsh||The opposite of ῥᾴδιος, easy.
+χαλεπός|difficult,hard;dangerous;harsh||The opposite of ῥᾴδιος, easy.
 ῥᾴδιος|easy||The iota underneath is easy to miss.
 ἀληθής|true||From ἀ- (not) + λήθη (forgetting).
 ἀσφαλής|safe||**Asphalt** may come from it: a surface that doesn’t slip.
@@ -344,7 +344,7 @@ SET('small2','Time, place and manner','25 small words','o',`
 δι’ ὀλίγου|soon||
 αὖθις|again,in turn||
 ἐκεῖ|there||
-ἐνθάδε|here||
+ἐνθάδε|here;there||
 κατὰ γῆν|by land||
 κατὰ θάλασσαν|by sea||
 λάθρᾳ|secretly||It isn’t “silently”.
@@ -390,12 +390,12 @@ SET('prepositions','Prepositions','22, each with its case','r',`
 ὑπέρ|on behalf of||**Hyperactive**: over-active.
 ὑπό|by||**Hypodermic**: under the skin.
 ἀνά|up||
-ἐπί|against;onto,at,to||**Epidemic**: upon the people.
+ἐπί|against;onto,on,at,to||**Epidemic**: upon the people.
 διά + acc|because of,on account of||
 διά + gen|through||**Diameter**: the measure through.
 μετά + acc|after||
 μετά + gen|with||
-κατά + acc|down,along;according to||
+κατά + acc|down,along;by;according to||
 κατά + gen|down from||**Catastrophe**: a down-turn.
 παρά + acc|along;contrary to;to||**Paradox**: contrary to what you’d expect.
 παρά + gen|from||
@@ -417,7 +417,7 @@ SET('pronouns','Pronouns','17 words like him, this and who','p',`
 ὅς|who,which||
 τίς; τί;|who,which,what||With an accent.
 τις|a certain;someone,something||No accent.
-οὐδείς|no one,nothing,nobody||
-μηδείς|no one,nothing,nobody||Used wherever μή would be used.
+οὐδείς|no one,nothing,nobody;no||
+μηδείς|no one,nothing,nobody;no||Used wherever μή would be used.
 ὁ, ἡ, τό|the||
 `);
