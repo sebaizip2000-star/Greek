@@ -3,11 +3,11 @@ const app=$('#app'), all=COURSE.flatMap(c=>c[2]), smooth=matchMedia('(prefers-re
 Store.start(['prefs','words',...all.map(t=>t[0])],t=>$('#saved').textContent=t,()=>route());
 const MEANDER='<svg class="meander" viewBox="0 0 300 100" aria-hidden="true"><path d="M0 85H60V15H15V60H37V38M75 85H135V15H90V60H112V38M150 85H210V15H165V60H187V38M225 85H285V15H240V60H262V38M60 85H75M135 85H150M210 85H225"/></svg>';
 const band=(h,p,x='',crumb='')=>`<div class="band${crumb?' topic':''}"><div>${crumb?`<p class="crumb">${crumb}</p>`:''}<h1>${h}</h1><p>${p}</p>${x}${MEANDER}</div></div>`;
-const status=id=>{const d=data[id]||{};return d.learn?(d.who!=null||d.spot!=null?'Read and tested':'Read, not tested'):d.step?`Step ${d.step+1} of ${TOPICS[id].sections.length}`:'Ready to start';};
+const status=id=>{const d=data[id]||{};return d.learn?(['who','spot','case','pick'].some(k=>d[k]!=null)?'Read and tested':'Read, not tested'):'Ready to start';};
 const learnt=s=>s.items.filter(x=>wd(x[0])).length, dueNow=()=>due().length;
 function map(){
  const d=dueNow();
- app.innerHTML=band('Classical Greek revision','One small thing at a time: look, cover, write, check.',`<p class="next"><a href="#imperfect-learn">Start with: Imperfect tense</a><a class="alt" href="#words">Learn some words</a></p>`)+
+ app.innerHTML=band('Classical Greek revision','One tense or pattern at a time: look, cover, write, check.',`<p class="next"><a href="#present-learn">Start with: Present tense</a><a class="alt" href="#words">Learn some words</a></p>`)+
  `<div class="wrap">${d?`<div class="today"><div><h2>${d} word${d>1?'s':''} to go over today</h2><p>About ${Math.max(1,Math.round(d/6))} minute${d>9?'s':''}, before you forget them.</p></div><a class="go2" href="#words-due-test">Go over them</a></div>`:''}<p class="key2">${[1,3,6,4].map(n=>`<span data-sec="${n}"><i></i>${SECTIONS[n]}</span>`).join('')}</p>${COURSE.map(([h,p,T])=>`<section class="sec"><h2>${h}</h2><p>${p}</p><div class="tiles">${T.map(([id,sy,nm,sec])=>{const on=TOPICS[id];return `<${on?`a href="#${id}-learn"`:'div'} class="tile" data-sec="${sec}"><span class="no">${SECTIONS[sec]}</span><span class="sy">${gk(sy)}</span><span class="nm">${greek(nm)}</span><span class="st">${on?status(id):'Not written yet'}</span></${on?'a':'div'}>`;}).join('')}</div></section>`).join('')}</div>`;
 }
 function words(){
@@ -17,8 +17,8 @@ function set(s,tab){
  const tabs=s.id==='due'?'':`<div class="tbar"><div><nav class="tabs" aria-label="${s.name}">${[['learn','Learn'],['test','Test']].map(([k,t])=>`<a href="#words-${s.id}-${k}"${k===tab?' aria-current="page"':''}>${t}</a>`).join('')}</nav>${tab==='learn'?'<button id="hide" class="switch" role="switch" aria-checked="false"><span>Hide <span class="lg">the </span>answers</span><i></i></button>':''}</div></div>`;
  app.innerHTML=band(s.name,s.why,'','<a href="#words">Vocabulary</a>')+tabs+'<div class="wrap" id="tab"></div>'; const el=$('#tab');
  if(tab==='learn'){
-  const k=s.kind, col=()=>chosen('show',k), n=()=>{ $('#vl').innerHTML=`<table class="vt"><thead><tr><th>Greek</th>${PARTS[k].filter(x=>col().includes(x[0])).map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${s.items.map(x=>`<tr><th scope="row">${gk(x[0])}</th>${PARTS[k].filter(y=>col().includes(y[0])).map(([p])=>`<td><button class="k" tabindex="-1">${part(x,p)?(p==='mean'?mean(x):gk(part(x,p))):'–'}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`; const sw=$('#hide'); if(sw.getAttribute('aria-checked')==='true')sw.click(); };
-  el.innerHTML=`${partPick('show',k,'Show')}<p id="hint" role="status">${s.items.length} words. Read them, then cover the answers and test yourself.</p><div class="scroll" id="vl"></div><div class="bar"><a class="main" href="#words-${s.id}-test">Test these</a></div>`;
+  const k=s.kind, col=()=>chosen('show',k), n=()=>{ $('#vl').innerHTML=`<table class="vt"><thead><tr><th>Greek</th>${partsOf(k,s.items).filter(x=>col().includes(x[0])).map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${s.items.map(x=>`<tr><th scope="row">${gk(shown(x))}${plus(x)}</th>${partsOf(k,s.items).filter(y=>col().includes(y[0])).map(([p])=>`<td><button class="k" tabindex="-1">${part(x,p)?(p==='mean'?mean(x):isEn(p)?part(x,p):gk(part(x,p))):'–'}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`; const sw=$('#hide'); if(sw.getAttribute('aria-checked')==='true')sw.click(); };
+  el.innerHTML=`${partPick('show',k,'Show',s.items)}<p id="hint" role="status">${s.items.length} words. Read them, then cover the answers and test yourself.</p><div class="scroll" id="vl"></div><div class="bar"><a class="main" href="#words-${s.id}-test">Test these</a></div>`;
   hider($('#hide'),el,'.k','Say each answer, then tap the gap to check.'); n(); onParts(el,n);
  } else { el.innerHTML='<div class="dr vset" style="margin-top:26px"></div>'; const b=$('.dr',el); s.items.length?trainer(b,s.items):b.innerHTML='<p>Nothing is due today.</p><a href="#words">All vocabulary</a>'; }
 }
@@ -28,28 +28,31 @@ function hider(sw,el,sel,say){ const was=$('#hint').textContent; let on=false; c
  const flip=e=>{const x=e.target.closest(sel);if(x&&on){x.classList.toggle('show');lab(x);}}; el.addEventListener('click',flip); el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('i.en'))flip(e);}); }
 let jump='', spy=null;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(a)jump=a.dataset.to;});
-const ACTS={who:'Who is it?',spot:'Which tense?',sent:'Sentences',story:'Story',exam:'Exam questions'};
+const ACTS={pick:'Choose',who:'Who is it?',case:'Which case?',spot:'Which tense?',sent:'Sentences',into:'Into Greek',story:'Story',exam:'Exam questions'};
 function topic(T,tab){
  const side=tab==='recap'?'<button id="hide" class="switch" role="switch" aria-checked="false"><span>Hide <span class="lg">the </span>answers</span><i></i></button>':'';
  app.innerHTML=band(T.name,T.lead,'',T.crumb)+`<div class="tbar"><div><nav class="tabs" aria-label="${T.name}">${['learn','recap','test'].map(t=>`<a href="#${T.id}-${t}"${t===tab?' aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</a>`).join('')}</nav>${side}</div></div><div class="wrap" id="tab"></div>`;
  const el=$('#tab'), d=()=>data[T.id]||{}, m=k=>({get:i=>d()[k]?.[i],set:(i,v)=>save(T.id,{[k]:{...d()[k],[i]:v}})});
- if(tab==='learn'){ // one step on screen at a time
-  const S=T.sections, L=S.length; let i=Math.min(d().step||0,L-1); if(jump){i=Math.max(0,S.findIndex(x=>x.id===jump));jump='';}
-  el.innerHTML=`<div class="learn"><nav class="toc stp" aria-label="Steps">${S.map((x,k)=>`<button data-k="${k}"><i>${k+1}</i>${x.nav}</button>`).join('')}</nav><div class="body"><section id="stp" tabindex="-1"></section><div class="bar" id="end"></div></div></div>`;
-  const nav=$('.toc'), go=(k,move)=>{ i=k; if(move||d().step)save(T.id,{step:k}); $('#stp').innerHTML=S[k].html;
-   $$('[data-write]',el).forEach(x=>lcTable(x,x.dataset.write,{done:()=>save(T.id,{wrote:true})})); $$('[data-parts]',el).forEach(x=>lcParts(x,x.dataset.parts,{}));
-   $$('button',nav).forEach((b,n)=>n===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')); const on=$('[aria-current]',nav); if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-nav.offsetLeft-16});
-   $('#end').innerHTML=`${k?'<button id="bk">Back</button>':''}${k<L-1?`<button class="main" id="nx">Next: ${S[k+1].nav}</button>`:`<a class="main" href="#${T.id}-test">Test yourself</a>`}<button id="rd" class="quiet" aria-pressed="${!!d().learn}">${d().learn?'Marked as read':'Mark as read'}</button>`;
-   if($('#bk'))$('#bk').onclick=()=>go(k-1,1); if($('#nx'))$('#nx').onclick=()=>go(k+1,1); $('#rd').onclick=()=>{save(T.id,{learn:!d().learn});$('#rd').textContent=d().learn?'Marked as read':'Mark as read';$('#rd').setAttribute('aria-pressed',!!d().learn);};
-   if(move){ const y=$('.band').offsetTop+$('.band').offsetHeight; if(scrollY>y)scrollTo(0,y); $('#stp').focus({preventScroll:true}); } };
-  nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k,1);}; go(i);
+ if(tab==='learn'){ // the whole topic on one page, with a menu that follows the reader
+  const S=T.sections;
+  el.innerHTML=`<div class="learn"><nav class="toc" aria-label="On this page">${S.map(x=>`<button data-s="${x.id}">${x.nav}</button>`).join('')}</nav><div class="body">${S.map(x=>`<section id="s-${x.id}" tabindex="-1">${x.html}</section>`).join('')}<div class="bar" id="end"><a class="main" href="#${T.id}-test">Test yourself</a><button id="rd" aria-pressed="${!!d().learn}">${d().learn?'Marked as read':'Mark as read'}</button></div></div></div>`;
+  $$('[data-learn]',el).forEach(x=>learnTables(x,()=>save(T.id,{wrote:true}))); $$('[data-parts]',el).forEach(x=>lcParts(x,x.dataset.parts,{}));
+  $('#rd').onclick=()=>{save(T.id,{learn:!d().learn});$('#rd').textContent=d().learn?'Marked as read':'Mark as read';$('#rd').setAttribute('aria-pressed',!!d().learn);};
+  const nav=$('.toc'), bs=$$('button',nav), at=b=>$('#s-'+b.dataset.s), row=()=>getComputedStyle(nav).flexDirection==='row', under=()=>$('.tbar').offsetHeight+(row()?nav.offsetHeight:0);
+  const to=(id,b)=>{const s=$('#s-'+id);if(!s)return;scrollTo({top:s.getBoundingClientRect().top+scrollY-under()-12,behavior:b});};
+  nav.onclick=e=>{const b=e.target.closest('button');if(b)to(b.dataset.s,smooth);};
+  let was=null; spy=()=>{const y=under()+90;let on=bs[0];for(const b of bs)if(at(b).getBoundingClientRect().top<y)on=b;if(on===was)return;was=on;bs.forEach(b=>b===on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(row())nav.scrollTo({left:on.offsetLeft-nav.offsetLeft-16});}; spy();
+  if(jump){const j=jump;jump='';setTimeout(()=>to(j,'auto'),30);}
  } else if(tab==='recap'){
   el.innerHTML=`<p id="hint" role="status">Read it through, then hide the answers and see what you remember.</p><div class="rc2">${T.table?`<div>${DIAGRAM.table(T.table)}</div>`:''}<div>${T.rec.map(([h,L])=>`<section><h2>${h}</h2><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div></div>`;
   hider($('#hide'),el,'.k,.et i.en','Say each answer, then tap the gap to check.');
  } else { // one activity at a time
-  const A=T.mixed?['spot','sent','story','exam']:['who','sent']; el.className='wrap test'; el.innerHTML=`<div class="pick act" role="group" aria-label="Activity">${A.map(a=>`<button data-a="${a}">${ACTS[a]}</button>`).join('')}</div><div id="act"></div>`;
+  const A=[T.pick&&'pick',T.mixed?'spot':whoIds(T).length&&'who',T.forms&&'case',T.sentences&&'sent',T.into&&'into',T.story&&'story',T.exam&&'exam'].filter(Boolean); el.className='wrap test'; el.innerHTML=`<div class="pick act" role="group" aria-label="Activity">${A.map(a=>`<button data-a="${a}">${ACTS[a]}</button>`).join('')}</div><div id="act"></div>`;
   const go=a=>{ $$('.act button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a)); const box=$('#act'); box.innerHTML=`${a==='story'?`<h2>${T.story.title}</h2><p>${T.story.intro}</p>`:''}<div class="${a==='exam'?'':'dr'}"></div>`; const x=box.lastElementChild;
    if(a==='who') who(x,T,{best:()=>d().who,keep:n=>save(T.id,{who:Math.max(d().who??0,n)})});
+   if(a==='case') caseq(x,T,{best:()=>d().case,keep:n=>save(T.id,{case:Math.max(d().case??0,n)})});
+   if(a==='pick') choose(x,T.pick,{best:()=>d().pick,keep:n=>save(T.id,{pick:Math.max(d().pick??0,n)})});
+   if(a==='into') sentences(x,T.into,{...m('into'),into:true});
    if(a==='spot') spot(x,T.drill,{best:()=>d().spot,keep:n=>save(T.id,{spot:Math.max(d().spot??0,n)})});
    if(a==='sent') sentences(x,T.sentences,m('sent')); if(a==='story') sentences(x,T.story.lines,m('story'));
    if(a==='exam'){ const u=document.createElement('details'); u.className='eng'; u.innerHTML=`<summary>The story these questions use</summary><ol class="gk" lang="grc">${T.story.lines.map(l=>`<li>${l[0]}</li>`).join('')}</ol>`; box.prepend(u); u.open=true; examqs(x,T.qs,m('exam')); } };
@@ -58,7 +61,7 @@ function topic(T,tab){
 }
 const seen={}; let here='';
 function route(){
- spy=null; const h=location.hash.slice(1), m=h.match(/^(words-)?(.+)-(learn|recap|test)$/);
+ spy=null; const h=location.hash.slice(1).replace(/^(weak|strong)(?=-)/,'aorist'), m=h.match(/^(words-)?(.+)-(learn|recap|test)$/);
  const s=m&&m[1]&&(m[2]==='due'?{id:'due',name:'Words to go over today',why:'Type each meaning. Miss one and it comes back tomorrow.',items:due()}:SETS.find(x=>x.id===m[2])), T=m&&!m[1]&&TOPICS[m[2]];
  const sec=T?all.find(x=>x[0]===T.id)[3]:''; if(sec) app.dataset.sec=sec; else delete app.dataset.sec;
  $$('#top nav a').forEach(a=>a.removeAttribute('aria-current'));

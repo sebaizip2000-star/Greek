@@ -1,4 +1,4 @@
-TOPIC({id:'past',name:'Which past tense?',lead:'Telling the imperfect and the aorists apart. Do this after learning each one by itself.',
+TOPIC({id:'past',name:'Which past tense?',lead:'Telling the imperfect and the aorists apart. Do this once you know each one.',
 crumb:'Verbs · Greek to GCSE 1, chapters 3 and 4',
 learn:`
 ## checks | Three checks
