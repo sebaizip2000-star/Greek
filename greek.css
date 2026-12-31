@@ -67,3 +67,5 @@
 a.tile{border-color:light-dark(color-mix(in srgb,var(--link) 70%,var(--bg)),color-mix(in srgb,var(--blue) 60%,#fff))}
 .ctl #tn{margin-top:0}.body .dr+h2{margin-top:34px}
 .lc{min-height:0}.group>.meter{width:110px;margin:0 0 8px}.group .sech{margin:26px 0 8px}#top nav{white-space:nowrap}
+/* as on the other sites: ratings, exam practice and the quick-fire game */
+#rts{margin-top:44px;max-width:900px}.meter,.track{background:var(--hair)}.heart .game{margin:6px 0 0}.heart .game a{border:0;display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:999px){.wrap.home{display:flex;flex-direction:column}.wrap.home>div{display:contents}.wrap.home .today{order:-1;margin-bottom:0}}.ordg .big{margin:14px 0 6px}.ordg .flip{display:flex;align-items:center;gap:8px;margin:12px 0 18px}.eplan .dr{border:0;padding:0;margin:0}#qk2{margin-top:0}.spec .toc{align-self:start}

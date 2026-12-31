@@ -115,7 +115,7 @@ const SPEC=[
  {n:4,id:'sentences',name:'Sentences',pts:[['4.1','What each case does','cases','idea'],['4.2','Comparing with the genitive or ἤ','comparing','than'],['4.3','Verbs with the genitive or dative','middle','case'],['4.4','Prepositions and their cases','prepositions','one'],['4.5','Time','time','idea'],['4.6','Commands, and “don’t”','commands','dont'],['4.7','“Don’t” with μή and the subjunctive','subjunctive','dont'],['4.8','Direct questions','questions','words'],['4.9','Indirect questions','questions','indirect'],['4.10','Indirect statement with ὅτι','indirect','hoti'],['4.11','Indirect statement with an infinitive','indirect','inf'],['4.12','Indirect statement with a participle','indirect','part'],['4.13','Indirect commands','tell','idea'],['4.14','Purpose with ἵνα','purpose','hina'],['4.15','Purpose with ὡς and a future participle','purpose','part'],['4.16','Result with ὥστε','result','two'],['4.17','Relative clauses','relative','match'],['4.18','Conditions about the future','conditions','open'],['4.19','Conditions that didn’t happen','conditions','past'],['4.20','“When” clauses','time','when'],['4.21','Genitive absolute','gen-abs','idea'],['4.22','καίπερ with a participle','gen-abs','kaiper'],['4.23','“The” with a participle','participles','who'],['4.24','“The” by itself, and with μέν and δέ','article-uses','men'],['4.25','The passive with ὑπό or the dative','passive','by'],['4.26','Must and may: δεῖ, χρή, ἔξεστι, δοκεῖ','must','four']]},
  {n:2,id:'vocab',name:'Words',pts:[['5.1','All 409 words on OCR’s list, with their meanings','words'],['5.2','English words that come from Greek','guide','deriv']]}
 ];
-const PAGES=['guide','emergency','checklist',...EMERGENCY.map(x=>'emergency-'+x.id)]; // the check opens each of these
+const PAGES=['guide','emergency','checklist','practice','quickfire',...EMERGENCY.map(x=>'emergency-'+x.id)]; // the check opens each of these
 const pages=(()=>{
  const app=$('#app'), band=(h,p,x='',c='')=>`<div class="band${c?' topic':''}"><div>${c?`<p class="crumb">${c}</p>`:''}<h1>${h}</h1><p>${p}</p>${x}</div></div>`;
  const wire=el=>{$$('[data-learn]',el).forEach(x=>learnTables(x,()=>{}));$$('[data-parts]',el).forEach(x=>lcParts(x,x.dataset.parts,{}));};
@@ -127,7 +127,7 @@ const pages=(()=>{
  const learn=S=>`<div class="learn"><nav class="toc" aria-label="On this page">${S.map(x=>`<button data-s="${x.id}">${x.nav}</button>`).join('')}</nav><div class="body">${S.map(x=>`<section id="${x.id}">${x.html}</section>`).join('')}<div class="bar" id="end"></div></div></div>`;
  function guide(jump){
   const G=GUIDE.trim().split(/^## /m).filter(x=>x.trim()).map(s=>{const n=s.indexOf('\n'),[id,nav]=s.slice(0,n).split('|').map(x=>x.trim());return {id:'s-'+id,nav,html:blocks(s.slice(n+1))};});
-  app.innerHTML=band('Exam guide','What each kind of question wants, and what loses marks.')+`<div class="wrap" id="tab">${learn(G)}</div>`; $('#end').innerHTML='<a class="main" href="#passage1-learn">Try a whole passage</a>';
+  app.innerHTML=band('Exam guide','What each kind of question wants, and what loses marks.')+`<div class="wrap" id="tab">${learn(G)}</div>`; $('#end').innerHTML='<a class="main" href="#practice">Practise exam questions</a><a href="#passage1-learn">Try a whole passage</a>';
   const f=following(app); if(jump)setTimeout(()=>f.to('s-'+jump),30); return f.spy;
  }
  const eD=id=>(data.emergency||{})[id]||{};
@@ -150,15 +150,66 @@ const pages=(()=>{
  const tally=P=>{const c=[0,0,0,0];P.forEach(p=>c[conf(p[0])]++);return c;}, meter=P=>{const c=tally(P);return `<span class="meter" role="img" aria-label="${c[3]} green, ${c[2]} amber, ${c[1]} red, ${c[0]} not rated">${[3,2,1].map(v=>`<i data-v="${v}" style="width:${c[v]/P.length*100}%"></i>`).join('')}</span>`;};
  const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const rag=n=>`<div class="rag" data-n="${n}" role="group" aria-label="How confident you are with ${n}">${RAG.map(([v,c,t])=>`<button data-v="${v}" aria-label="${c}: ${t}" title="${c}: ${t}" aria-pressed="${conf(n)===v}"><i></i></button>`).join('')}</div>`;
+ // One press of a circle. Returns the point's number, or nothing if the press was elsewhere.
+ const rate=e=>{const b=e.target.closest('.rag button');if(!b)return;const n=b.parentNode.dataset.n,v=+b.dataset.v,now=conf(n)===v?0:v;save('confidence',{[n]:now});$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===now));return n;};
  function checklist(){
   const all=SPEC.flatMap(s=>s.pts);
-  app.innerHTML=band('Specification',`All ${all.length} things the language paper can test. Open one to read its notes, and use the circles to say how confident you are.`)+`<div class="wrap cl"><div id="sum"></div><div class="filters tbar2"><input id="find" type="search" placeholder="Search, e.g. aorist" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['1','Red'],['2','Amber'],['3','Green'],['0','Not rated']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div id="list"></div></div>`;
+  app.innerHTML=band('Specification',`All ${all.length} points you can be examined on. Choose a point to open its notes. Use the circles to rate how confident you are.`)+`<div class="wrap cl"><div id="sum"></div><div class="filters tbar2"><input id="find" type="search" placeholder="Search, e.g. aorist" aria-label="Search the specification"><div class="pick" id="cf">${[['all','All'],['1','Red'],['2','Amber'],['3','Green'],['0','Not rated']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cf}">${t}</button>`).join('')}</div></div><p id="count" role="status"></p><div class="spec"><nav class="toc" aria-label="Sections">${SPEC.map(S=>`<button data-s="${S.id}" data-sec="${S.n}">${S.name}</button>`).join('')}</nav><div id="list"></div></div></div>`;
+  $('.spec .toc').onclick=e=>{const b=e.target.closest('button');if(b)$(`#list .group[data-id="${b.dataset.s}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
   const sum=()=>{const c=tally(all);$('#sum').innerHTML=`${meter(all)}<p class="key">${[3,2,1].map(v=>`<span><i class="dot" data-v="${v}"></i>${c[v]} ${RAG[v-1][2]}</span>`).join('')}<span>${c[0]} not rated</span></p>`;};
-  const list=()=>{let n=0;$('#list').innerHTML=SPEC.map(S=>{const P=S.pts.filter(p=>(!cq||bare(p.join(' ')+S.name).includes(bare(cq)))&&(cf==='all'||conf(p[0])===+cf));n+=P.length;return P.length?`<section class="group" data-id="${S.id}" data-sec="${S.n}"><h2 class="sech">${S.name}</h2>${meter(S.pts)}${P.map(p=>`<div class="pt"><a class="go" href="#${TOPICS[p[2]]?p[2]+'-learn':p[2]}"${p[3]?` data-to="${p[3]}"`:''}><span class="n">${p[0]}</span><span class="tx">${greek(p[1])}</span></a>${rag(p[0])}</div>`).join('')}</section>`:'';}).join('')||'<p>Nothing matches that.</p>';$('#count').textContent=`${n} of ${all.length} shown`;};
+  const list=()=>{let n=0;$('#list').innerHTML=SPEC.map(S=>{const P=S.pts.filter(p=>(!cq||bare(p.join(' ')+S.name).includes(bare(cq)))&&(cf==='all'||conf(p[0])===+cf));n+=P.length;return P.length?`<section class="group" data-id="${S.id}" data-sec="${S.n}"><h2 class="sech">${S.name}</h2>${meter(S.pts)}${P.map(p=>`<div class="pt"><a class="go" href="#${TOPICS[p[2]]?p[2]+'-learn':p[2]}"${p[3]?` data-to="${p[3]}"`:''}><span class="n">${p[0]}</span><span class="tx">${greek(p[1])}</span></a>${rag(p[0])}</div>`).join('')}</section>`:'';}).join('')||'<p>Nothing matches that.</p>';$('#count').textContent=`${n} ${n===1?'point':'points'} shown`;};
   $('#find').value=cq; $('#find').oninput=e=>{cq=e.target.value.trim();list();};
   $('#cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.v;$$('#cf button').forEach(x=>x.setAttribute('aria-pressed',x===b));list();};
-  $('#list').onclick=e=>{const b=e.target.closest('.rag button');if(!b)return;const n=b.parentNode.dataset.n,v=+b.dataset.v,now=conf(n)===v?0:v;save('confidence',{[n]:now});$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===now));sum();const g=b.closest('.group');$('.meter',g).outerHTML=meter(SPEC.find(s=>s.id===g.dataset.id).pts);};
+  $('#list').onclick=e=>{if(!rate(e))return;sum();const g=e.target.closest('.group');$('.meter',g).outerHTML=meter(SPEC.find(s=>s.id===g.dataset.id).pts);};
   sum(); list();
  }
- return {guide,emergency,stop,checklist};
+ // ---- How confident do you feel? The same ratings as the Specification page, for one topic, then the way on.
+ function ratings(el,id,next){
+  const P=SPEC.flatMap(s=>s.pts).filter(p=>p[2]===id);
+  el.innerHTML=`${P.length?`<h2>How confident do you feel?</h2><p>Red: not confident. Amber: nearly there. Green: confident. These also show on the Specification page.</p>${P.map(p=>`<div class="pt"><div class="go"><span class="n">${p[0]}</span><span class="tx">${greek(p[1])}</span></div>${rag(p[0])}</div>`).join('')}`:''}${next?`<div class="bar"><a href="#${next[0]}-learn">Next topic: ${greek(next[2])}</a></div>`:''}`;
+  el.onclick=rate;
+ }
+ // ---- Every exam-style question and passage in the notes, in one place. Answers are shared with the topic's Test page.
+ let pk='';
+ const KP=[['trans','Translation'],['read','Questions on a story'],['into','Into Greek']], WHERE={trans:'trans',read:'read',into:'into'};
+ function practice(){
+  const L=[], names=Object.fromEntries(COURSE.flatMap(c=>c[2]).map(t=>[t[0],t[2]])), m=(id,k)=>({get:i=>data[id]?.[k]?.[i],set:(i,v)=>save(id,{[k]:{...data[id]?.[k],[i]:v}})});
+  for(const {0:id} of COURSE.flatMap(c=>c[2])){ const T=TOPICS[id]; if(!T) continue;
+   if(T.story) L.push({k:'trans',t:T.story.title,s:`${T.story.lines.length} sentences`,id,draw:el=>{el.innerHTML=`<p>${inline(T.story.intro)}</p><div class="dr"></div>`;sentences(el.lastChild,T.story.lines,m(id,'story'));}});
+   let at=0; for(const q of T.qs||[]){ const from=at,o=m(id,'exam'); at+=q.parts.length; const n=q.parts.reduce((a,p)=>a+p.m.length,0);
+    L.push({k:/^English into/.test(q.title)?'into':'read',t:q.title,s:`${n} marks`,id,draw:el=>{el.innerHTML=`${T.story&&!/^English into/.test(q.title)?`<details class="eng"><summary>The story these questions use</summary><ol class="gk" lang="grc">${T.story.lines.map(l=>`<li>${l[0]}</li>`).join('')}</ol></details>`:''}<div></div>`;examqs(el.lastChild,[q],{get:i=>o.get(i+from),set:(i,v)=>o.set(i+from,v)});}}); }
+   if(T.into) L.push({k:'into',t:names[id],s:`${T.into.length} sentences`,id,draw:el=>{el.innerHTML='<div class="dr"></div>';sentences(el.lastChild,T.into,{...m(id,'into'),into:true});}});
+  }
+  L.sort((a,b)=>KP.findIndex(x=>x[0]===a.k)-KP.findIndex(x=>x[0]===b.k));
+  const show=()=>{ const S=L.filter(x=>!pk||x.k===pk); app.innerHTML=band('Exam practice','Every passage and exam-style question on this site. Write your own answer first, then check it.')+`<div class="wrap test ess2"><div class="pick" id="lk2" role="group" aria-label="Kind of question"><button data-k="" aria-pressed="${!pk}">All</button>${KP.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===pk}">${t}</button>`).join('')}</div><p class="count2">${S.length} to try. <a href="#guide"${pk?` data-to="${WHERE[pk]}"`:''}>How ${pk?'this question':'each question'} works</a></p>${S.map(x=>`<details class="eplan" data-n="${L.indexOf(x)}"><summary><span>${greek(x.t)}</span><small>${KP.find(y=>y[0]===x.k)[1]} · ${x.s}</small></summary><div class="xb"></div><p><a href="#${x.id}-learn">Notes on this topic</a></p></details>`).join('')}</div>`;
+   $$('.eplan',app).forEach(d=>d.ontoggle=()=>{const b=$('.xb',d);if(d.open&&!b.innerHTML)L[d.dataset.n].draw(b);});
+   $('#lk2').onclick=e=>{const b=e.target.closest('button');if(!b)return;pk=b.dataset.k;const y=scrollY;show();scrollTo(0,y);$(`#lk2 [data-k="${pk}"]`).focus({preventScroll:true});}; };
+  show();
+ }
+ // ---- A game: ten questions, mixed. Words ask the meaning, endings ask who or which case, grammar uses the questions on the Test pages.
+ let fk='', fr=false;
+ function quickfire(){
+  const read=T=>!!data[T.id]?.learn, T0=Object.values(TOPICS), mine=T0.filter(read), any=mine.length>0||Object.keys(data.words||{}).length>0; if(!any) fr=false;
+  const strip=c=>noIota(plain(c).replace('(ν)',''));
+  const word=()=>{ const P=allItems.filter(x=>!fr||wd(x[0])); if(!P.length) return null; const x=any1(P),e=entry(x),key=w=>senses(w).flatMap(s=>s.replace(/\([^)]*\)/g,'').split(',').map(typed)),K=new Set(key(e)),o=[],seen=new Set([e.m]);
+    for(const w of shuffle(WORDS.filter(w=>w.k===e.k))) if(o.length<3&&!seen.has(w.m)&&!key(w).some(s=>K.has(s))){ seen.add(w.m); o.push(w); }
+    return {id:'w'+x[0],t:'Words',q:`<span class="gk big" lang="grc">${shown(x)}</span>`,ask:'What does it mean?',a:[e,...o].map(w=>w.m.replaceAll(';',',')),why:x[2]?inline(x[2]):''}; };
+  const ids=t=>[t.table,t.who,t.forms].flat().filter(Boolean), tabs=()=>{const S=fr?new Set(mine.flatMap(ids)):null;return TABLES.filter(t=>(t.kind==='v'||t.kind==='n')&&(!S||S.has(t.id)));};
+  const ending=()=>{ const P=tabs(); if(!P.length) return null; const t=any1(P),c=any1(t.cols),L=c[1].map((x,i)=>[x,i]).filter(x=>x[0]!=='||–'),[x,i]=any1(L),v=t.kind==='v';
+    const name=j=>v?PERSONS[j][1]:`${NCASES[j%NC][1]} ${j>=NC?'plural':'singular'}`, o=shuffle(L.filter(y=>strip(y[0])!==strip(x))).slice(0,3).map(y=>name(y[1])); if(o.length<2) return null;
+    return {id:'e'+t.id+c[0]+i,t:'Endings',q:`<span class="gk big" lang="grc">${plain(x).replace('(ν)','')}</span><p>${greek(t.name)}${c[0]?`, ${greek(c[0])}`:''}</p>`,ask:v?'Who is doing it?':'Which case is it?',a:[name(i),...o],why:'',tab:endings({...t,cols:[c]},['0'+(v?PERSONS[i][0]:'n'+i)],true)}; };
+  const gram=()=>{ const P=(fr?mine:T0).filter(T=>T.pick); if(!P.length) return null; const T=any1(P),x=any1(T.pick); return {id:'g'+x.q,t:T.name,q:`<p class="cq">${inline(x.q)}</p>`,ask:'',a:x.a.map(inline),why:inline(x.why)}; };
+  const any1=a=>a[Math.random()*a.length|0], KQ=[['','Everything'],['w','Words'],['e','Endings'],['g','Grammar']], F={w:word,e:ending,g:gram};
+  let R; const deal=()=>{ const L=[],seen=new Set(); for(let k=0;k<400&&L.length<10;k++){ const q=F[fk||'weg'[L.length%3]]()||(fk?null:any1([word,ending,gram])()); if(q&&!seen.has(q.id)){ seen.add(q.id); L.push(q); } } R={L,at:0,miss:[]}; };
+  const draw=()=>{ const n=R.L.length,done=R.at>=n,q=R.L[R.at],o=done?[]:shuffle(q.a.map((_,i)=>i));
+   app.innerHTML=band('Quick-fire questions','Ten questions on words, endings and grammar, all mixed up.','','<a href="#words">Vocabulary</a>')+`<div class="wrap ordg"><div class="pick" id="qk2" role="group" aria-label="What to include">${KQ.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===fk}">${t}</button>`).join('')}</div>${any?`<label class="flip"><input type="checkbox" id="fr"${fr?' checked':''}> <span>Only what I’ve already studied</span></label>`:''}${!n?'<p>Nothing here yet. Mark a topic as read, or test yourself on some words, and it will come up here.</p>':done?`<div class="done2"><p class="stem">You got ${n-R.miss.length} out of ${n}.</p>${R.miss.length?`<ul class="again">${R.miss.map(q=>`<li><b>${q.q.replace(' big','')}</b><span>${greek(q.a[0])}</span></li>`).join('')}</ul>`:'<p>Every one right.</p>'}<button class="main" id="og">Play again</button></div>`:`<div class="track"><i style="width:${R.at/n*100}%"></i></div><p class="pts">${R.at+1} of ${n} · ${greek(q.t)}</p>${q.q}${q.ask?`<p class="cue">${q.ask}</p>`:''}<div class="opts">${o.map(i=>`<button data-i="${i}">${greek(q.a[i])}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`}</div>`;
+   const again=()=>{const y=scrollY;deal();draw();scrollTo(0,y);};
+   $('#qk2').onclick=e=>{const b=e.target.closest('button');if(b){fk=b.dataset.k;again();$(`#qk2 [data-k="${fk}"]`).focus({preventScroll:true});}}; if($('#fr')) $('#fr').onchange=e=>{fr=e.target.checked;again();$('#fr').focus({preventScroll:true});};
+   if($('#og')) $('#og').onclick=()=>{deal();draw();};
+   if(!done&&n) $('.ordg .opts').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const ok=b.dataset.i==='0'; $$('.ordg .opts button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right');}); if(!ok){ b.classList.add('wrong'); R.miss.push(q); }
+    $('#fb').innerHTML=`<p class="why"><span class="${ok?'good':'miss'}">${ok?'Correct.':'Not quite.'}</span> ${q.why}</p>${ok||!q.tab?'':q.tab}<button class="main" id="nx">${R.at+1<n?'Next':'See your score'}</button>`; $('#nx').onclick=()=>{const y=scrollY;R.at++;draw();scrollTo(0,y);}; $('#nx').focus({preventScroll:true}); };
+  };
+  deal(); draw();
+ }
+ return {guide,emergency,stop,checklist,ratings,practice,quickfire};
 })();
