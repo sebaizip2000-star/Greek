@@ -1,13 +1,13 @@
 {
 const app=$('#app'), all=COURSE.flatMap(c=>c[2]), smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-Store.start(['prefs','words',...all.map(t=>t[0])],t=>$('#saved').textContent=t,()=>route());
+Store.start(['prefs','words','emergency','confidence',...all.map(t=>t[0])],t=>$('#saved').textContent=t,()=>route());
 const MEANDER='<svg class="meander" viewBox="0 0 300 100" aria-hidden="true"><path d="M0 85H60V15H15V60H37V38M75 85H135V15H90V60H112V38M150 85H210V15H165V60H187V38M225 85H285V15H240V60H262V38M60 85H75M135 85H150M210 85H225"/></svg>';
 const band=(h,p,x='',crumb='')=>`<div class="band${crumb?' topic':''}"><div>${crumb?`<p class="crumb">${crumb}</p>`:''}<h1>${h}</h1><p>${p}</p>${x}${MEANDER}</div></div>`;
 const status=id=>{const d=data[id]||{};return d.learn?(['who','spot','case','pick'].some(k=>d[k]!=null)?'Read and tested':'Read, not tested'):'Ready to start';};
 const learnt=s=>s.items.filter(x=>wd(x[0])).length, dueNow=()=>due().length;
 function map(){
  const d=dueNow();
- app.innerHTML=band('Classical Greek revision','One tense or pattern at a time: look, cover, write, check.',`<p class="next"><a href="#present-learn">Start with: Present tense</a><a class="alt" href="#words">Learn some words</a></p>`)+
+ app.innerHTML=band('Classical Greek revision','One tense or pattern at a time: look, cover, write, check.',`<p class="next"><a href="#present-learn">Start with: Present tense</a><a class="alt" href="#words">Learn some words</a><a class="alt" href="#emergency">Short on time? Emergency course</a></p>`)+
  `<div class="wrap">${d?`<div class="today"><div><h2>${d} word${d>1?'s':''} to go over today</h2><p>About ${Math.max(1,Math.round(d/6))} minute${d>9?'s':''}, before you forget them.</p></div><a class="go2" href="#words-due-test">Go over them</a></div>`:''}<p class="key2">${[1,3,6,4].map(n=>`<span data-sec="${n}"><i></i>${SECTIONS[n]}</span>`).join('')}</p>${COURSE.map(([h,p,T])=>`<section class="sec"><h2>${h}</h2><p>${p}</p><div class="tiles">${T.map(([id,sy,nm,sec])=>{const on=TOPICS[id];return `<${on?`a href="#${id}-learn"`:'div'} class="tile" data-sec="${sec}"><span class="no">${SECTIONS[sec]}</span><span class="sy">${gk(sy)}</span><span class="nm">${greek(nm)}</span><span class="st">${on?status(id):'Not written yet'}</span></${on?'a':'div'}>`;}).join('')}</div></section>`).join('')}</div>`;
 }
 function words(){
@@ -63,10 +63,10 @@ const seen={}; let here='';
 function route(){
  spy=null; const h=location.hash.slice(1).replace(/^(weak|strong)(?=-)/,'aorist'), m=h.match(/^(words-)?(.+)-(learn|recap|test)$/);
  const s=m&&m[1]&&(m[2]==='due'?{id:'due',name:'Words to go over today',why:'Type each meaning. Miss one and it comes back tomorrow.',items:due()}:SETS.find(x=>x.id===m[2])), T=m&&!m[1]&&TOPICS[m[2]];
- const sec=T?all.find(x=>x[0]===T.id)[3]:''; if(sec) app.dataset.sec=sec; else delete app.dataset.sec;
+ const E=EMERGENCY.find(x=>'emergency-'+x.id===h), P={guide:'Exam guide',emergency:'Emergency course',checklist:'Specification'}[h]; const sec=T?all.find(x=>x[0]===T.id)[3]:''; if(sec) app.dataset.sec=sec; else delete app.dataset.sec;
  $$('#top nav a').forEach(a=>a.removeAttribute('aria-current'));
- if(T) topic(T,m[3]); else if(s){ $('#nav-words').setAttribute('aria-current','page'); set(s,m[3]==='recap'?'learn':m[3]); } else if(h==='words'){ $('#nav-words').setAttribute('aria-current','page'); words(); } else { $('#nav-map').setAttribute('aria-current','page'); map(); }
- document.title=(T?T.name+' · ':s?s.name+' · ':h==='words'?'Vocabulary · ':'')+'Classical Greek J292'; here=h;
+ if(T) topic(T,m[3]); else if(s){ $('#nav-words').setAttribute('aria-current','page'); set(s,m[3]==='recap'?'learn':m[3]); } else if(h==='words'){ $('#nav-words').setAttribute('aria-current','page'); words(); } else if(E){ $('#nav-emergency').setAttribute('aria-current','page'); spy=pages.stop(E); } else if(['guide','emergency','checklist'].includes(h)){ $('#nav-'+h).setAttribute('aria-current','page'); const j=jump; if(h==='guide')jump=''; spy=pages[h](j)||null; } else { $('#nav-map').setAttribute('aria-current','page'); map(); }
+ document.title=(T?T.name+' · ':E?E.name+' · ':P?P+' · ':s?s.name+' · ':h==='words'?'Vocabulary · ':'')+'Classical Greek J292'; here=h;
 }
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, ICON={sun:icon('M12 7.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9M12 1.500V4M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700'),moon:icon('M20.500 14.500A9 9 0 1 1 9.500 3.500a7 7 0 0 0 11 11z'),grow:icon('M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6'),shrink:icon('M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6')};
 const th=$('#theme'), root=document.documentElement, night=matchMedia('(prefers-color-scheme:dark)'), dark=()=>root.dataset.theme?root.dataset.theme==='dark':night.matches;

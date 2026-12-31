@@ -66,3 +66,4 @@
 .bld .en{white-space:nowrap}
 a.tile{border-color:light-dark(color-mix(in srgb,var(--link) 70%,var(--bg)),color-mix(in srgb,var(--blue) 60%,#fff))}
 .ctl #tn{margin-top:0}.body .dr+h2{margin-top:34px}
+.lc{min-height:0}.group>.meter{width:110px;margin:0 0 8px}.group .sech{margin:26px 0 8px}#top nav{white-space:nowrap}

@@ -51,7 +51,7 @@ function blocks(src){
 }
 function TOPIC(t){
  const cut=(s,re)=>s.trim().split(re).filter(x=>x.trim());
- t.sections=cut(t.learn,/^## /m).map(s=>{const n=s.indexOf('\n'),[id,nav]=s.slice(0,n).split('|').map(x=>x.trim());return {id,nav,html:blocks(s.slice(n+1))};});
+ t.sections=cut(t.learn,/^## /m).map(s=>{const n=s.indexOf('\n'),[id,nav]=s.slice(0,n).split('|').map(x=>x.trim());const h=blocks(s.slice(n+1));return {id,nav,html:/^<(h2|aside)/.test(h)?h:`<h2>${inline(nav)}</h2>${h}`};});
  t.rec=cut(t.recap,/^# /m).map(s=>{const [h,...r]=s.trim().split('\n');return [h,r.map(x=>inline(x.replace(/^- /,'')).replace(/\[\[(.+?)\]\]/g,'<button class="k" tabindex="-1">$1</button>'))];});
  t.qs=cut(t.exam||'',/^# /m).map(s=>{const [title,...L]=s.trim().split('\n'),e={title,intro:'',parts:[]};let p;for(const x of L){if(x.startsWith('(q) '))e.parts.push(p={q:x.slice(4),a:'',m:[],w:''});else if(!p)e.intro+=x;else if(x.startsWith('(a) '))p.a=x.slice(4);else if(x.startsWith('- '))p.m.push(x.slice(2));else if(x.startsWith('> '))p.w=x.slice(2);}return e;});
  TOPICS[t.id]=t;
